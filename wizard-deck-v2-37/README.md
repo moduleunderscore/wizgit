@@ -141,3 +141,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - Diez estrellas SVG de cuatro puntas aparecen en posiciones, escalas y colores variables alrededor del rótulo. El pulso de `0.8 s` y la renovación aleatoria cada `5–15 s` reproducen el comportamiento del componente `SparklesText` suministrado.
 - La referencia React / Framer Motion se adaptó al stack estático existente con HTML, CSS y JavaScript nativos; no se añadió una segunda arquitectura, dependencia de runtime ni proceso de build.
 - La animación sólo corre mientras el capítulo 03 está activo. Bajo `prefers-reduced-motion` se eliminan las estrellas y permanece el texto estático, sólido y legible.
+
+## V2.53 · “Wizard.” en outline verde
+
+- La palabra-marca conserva el campo dinámico de diez destellos, pero cambia su relleno sólido por un contorno verde canónico con interior transparente, siguiendo la referencia visual suministrada.
+- El trazo mide hasta `1.75 px` en escritorio y se fija en `1 px` en móvil para conservar definición; un halo muy corto evita que el contorno se pierda sobre el video.
+- Si el navegador no soporta `text-stroke`, el fallback mantiene “Wizard.” en verde sólido. Movimiento reducido conserva el outline y elimina únicamente los destellos.

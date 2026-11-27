@@ -15233,3 +15233,30 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.53 · Green outline wordmark.
+ * The reference contributes a thin transparent letterform; the deck keeps its
+ * canonical green and the dynamic sparkle field introduced in V2.52. */
+.chapter--wizard .wizard-sparkles-text > strong {
+  color: var(--signal);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 0 22px rgba(57, 255, 20, 0.1);
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .chapter--wizard .wizard-sparkles-text > strong {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.12vw, 1.75px) var(--signal);
+    paint-order: stroke fill;
+    text-shadow: 0 0 24px rgba(57, 255, 20, 0.12);
+  }
+}
+
+@media (max-width: 820px) {
+  @supports (-webkit-text-stroke: 1px #000) {
+    .chapter--wizard .wizard-sparkles-text > strong {
+      -webkit-text-stroke-width: 1px;
+    }
+  }
+}
+

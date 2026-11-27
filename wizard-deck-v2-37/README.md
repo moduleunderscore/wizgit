@@ -134,3 +134,10 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - Las 24 aplicaciones del capítulo 04 pasan de oraciones explicativas a highlights comerciales de dos a cuatro palabras.
 - Las promesas de cada momento conservan el beneficio: más oportunidades, más control y mayor recurrencia.
 - Se elimina “11 máquinas Wizard para la era post digital” del proceso y de la etiqueta accesible de Productos Wizard.
+
+## V2.52 · Sparkles dinámicos en “Wizard.”
+
+- El capítulo 03 retira el outline y los destellos fijos de la palabra-marca: “Wizard.” vuelve a usar relleno verde Wizard sólido.
+- Diez estrellas SVG de cuatro puntas aparecen en posiciones, escalas y colores variables alrededor del rótulo. El pulso de `0.8 s` y la renovación aleatoria cada `5–15 s` reproducen el comportamiento del componente `SparklesText` suministrado.
+- La referencia React / Framer Motion se adaptó al stack estático existente con HTML, CSS y JavaScript nativos; no se añadió una segunda arquitectura, dependencia de runtime ni proceso de build.
+- La animación sólo corre mientras el capítulo 03 está activo. Bajo `prefers-reduced-motion` se eliminan las estrellas y permanece el texto estático, sólido y legible.

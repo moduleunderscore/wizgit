@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.50**: revisión actual. Conserva el tracker `00–07`, la estructura y toda la información; el capítulo 03 convierte la escultura cinética en un campo audiovisual full-bleed, elimina los paños grises y presenta “WIZARD.” en outline verde con el gesto mágico de destellos usado en Encuesta Wizard. Los demás titulares permanecen sólidos y el outline editorial del cierre no cambia.
+- **V2.51**: revisión actual. Conserva el tracker `00–07`, la estructura y toda la información; el capítulo 04 presenta sus 24 aplicaciones como highlights de dos a cuatro palabras y elimina la declaración “11 máquinas Wizard para la era post digital”. El capítulo 03 mantiene el campo audiovisual y la firma mágica de V2.50.
 
 ## Cómo abrirla
 
@@ -128,3 +128,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - La escultura cinética ocupa todo el ancho del viewport detrás del frame técnico; se eliminan los márgenes y paneles grises del capítulo 03.
 - El velo se aligera y el video gana brillo y escala para recuperar presencia sin sacrificar la lectura del manifiesto o del equipo.
 - “WIZARD.” usa outline verde y diez destellos CSS con el ritmo de Encuesta Wizard. Bajo `prefers-reduced-motion` los destellos desaparecen y el rótulo permanece legible y estático.
+
+## V2.51 · Beneficios que se leen de un vistazo
+
+- Las 24 aplicaciones del capítulo 04 pasan de oraciones explicativas a highlights comerciales de dos a cuatro palabras.
+- Las promesas de cada momento conservan el beneficio: más oportunidades, más control y mayor recurrencia.
+- Se elimina “11 máquinas Wizard para la era post digital” del proceso y de la etiqueta accesible de Productos Wizard.

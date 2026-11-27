@@ -15211,3 +15211,19 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.51 · Process highlights.
+ * The promise carries the commercial outcome; each small line is now a short
+ * capability label. The recovered space is reinvested in legibility. */
+.chapter--map .process-card__steps li {
+  font-size: clamp(0.58rem, 0.67vw, 0.72rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+@media (max-width: 820px) {
+  .chapter--map .process-card__steps li {
+    font-size: clamp(0.42rem, 1.75vw, 0.5rem);
+    line-height: 1.1;
+  }
+}
+

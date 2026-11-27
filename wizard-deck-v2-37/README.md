@@ -110,3 +110,8 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - El capítulo 04 recupera el mismo perímetro técnico de los demás slides: líneas verticales, remates de esquina y señales verdes, sin cambiar su video full-bleed ni la composición del proceso.
 - El capítulo 07 conserva el video a sangre y dibuja el mismo marco a la altura de los gutters del deck; el overlay no reduce, recorta ni intercepta el contenido o las descargas.
 - En móvil se compactan los remates de esquina y se conserva el encuadre completo, sin overflow horizontal.
+
+## V2.48 · Acceso a biografías bajo la firma
+
+- “Ver bio” deja de interrumpir el párrafo de experiencia y se integra al bloque visual del maguito de Wizard.
+- El botón queda centrado bajo la nube en escritorio y móvil; conserva el mismo diálogo nativo, navegación por teclado y retorno de foco.

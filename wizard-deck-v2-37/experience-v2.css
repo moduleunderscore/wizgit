@@ -15041,3 +15041,43 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.48 · Founder dossier belongs to the founders' mark.
+ * The trigger sits under the Wizard mascot instead of interrupting the
+ * experience claim, while preserving the native dialog and its focus flow. */
+.chapter--wizard .wizard-intro__mark {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, 0.7vh, 0.48rem);
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter--wizard .wizard-intro__mascot {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.chapter--wizard .wizard-intro__mark > .founder-line__bio {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0;
+}
+
+.chapter--wizard .founder-line {
+  display: block;
+  width: min(100%, 34rem);
+}
+
+@media (max-width: 820px) {
+  .chapter--wizard .wizard-intro__mark {
+    gap: 0.12rem;
+  }
+
+  .chapter--wizard .wizard-intro__mark > .founder-line__bio {
+    min-height: 26px;
+    padding: 0.42rem 0.5rem;
+  }
+}
+

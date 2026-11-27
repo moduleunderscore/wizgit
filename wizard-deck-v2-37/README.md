@@ -147,3 +147,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - La palabra-marca conserva el campo dinámico de diez destellos, pero cambia su relleno sólido por un contorno verde canónico con interior transparente, siguiendo la referencia visual suministrada.
 - El trazo mide hasta `1.75 px` en escritorio y se fija en `1 px` en móvil para conservar definición; un halo muy corto evita que el contorno se pierda sobre el video.
 - Si el navegador no soporta `text-stroke`, el fallback mantiene “Wizard.” en verde sólido. Movimiento reducido conserva el outline y elimina únicamente los destellos.
+
+## V2.54 · Cards de proceso sin espacio muerto
+
+- Las tres cards del capítulo 04 dejan de estirarse hasta llenar el alto disponible y pasan a medir únicamente lo que ocupan encabezado, título, promesa y ocho beneficios.
+- Se elimina la fila flexible heredada que expandía la promesa y empujaba los beneficios al fondo. En escritorio las tres cards conservan altura idéntica y una separación breve de lectura; en móvil se restaura la retícula lateral compacta sin huecos inferiores.
+- No cambia el copy, el video, los colores de etapa, la línea de continuidad ni la densidad tipográfica.

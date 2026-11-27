@@ -1968,6 +1968,34 @@
     updateSummary();
   }
 
+  function initFounderBio() {
+    const dialog = $('[data-founder-bio]');
+    const openButton = $('[data-founder-bio-open]');
+    const closeButton = $('[data-founder-bio-close]', dialog || document);
+    if (!dialog || !openButton || typeof dialog.showModal !== 'function') return;
+
+    let returnFocus = openButton;
+
+    const closeDialog = () => {
+      if (!dialog.open) return;
+      dialog.close();
+    };
+
+    openButton.addEventListener('click', () => {
+      returnFocus = document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : openButton;
+      dialog.showModal();
+      closeButton?.focus();
+    });
+
+    closeButton?.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('close', () => returnFocus?.focus?.());
+  }
+
   initTubesHero();
   initCoverVideo();
   initRevolutionVideo();
@@ -1984,6 +2012,7 @@
   initCases();
   initContact();
   initDiscoveryBrief();
+  initFounderBio();
   initPresentationNavigation();
   initReveal();
 })();

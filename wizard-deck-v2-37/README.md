@@ -1,60 +1,106 @@
-# Wizard Deck · v2-45
+# Credenciales interactivas Wizard
 
-Presentación web estática para acompañar una conversación comercial de Wizard AI. El deck explica la propuesta, el proceso, las máquinas y los casos de éxito sin ejecutar procesos reales ni enviar información.
+Presentación web estática para acompañar una conversación comercial por videollamada. No es una demo de las máquinas ni ejecuta procesos reales.
 
-Esta revisión normaliza la señal Wizard en `#39FF14`, elimina el outline de todos los titulares de contenido y lo conserva únicamente en el epílogo. Conserva intactos el copy, los videos, la retícula y el comportamiento responsive.
+## Versiones
 
-## Abrir localmente
+- **V1**: publicación pública 32, identificada como `copy-prune-01`.
+- **V2.45**: revisión actual. Conserva el tracker `00–07`, la estructura y toda la información; unifica todas las señales Wizard en el verde canónico `#39FF14` y presenta sólidos todos los titulares del recorrido. El outline queda reservado exclusivamente para “CONJURE” en el epílogo. La portada continúa sin la franja “SEÑAL ACTIVA”; integra Generación, Análisis, Automatización, Interacción y Desarrollo una sola vez como cinco motores en el proceso 04, recorre máquinas / casos a `05 / 06` y cierra con el epílogo cinematográfico 07 “Let’s conjure the future”, más las descargas PDF y Markdown.
+
+## Cómo abrirla
 
 Desde la raíz del repositorio:
 
 ```bash
-python3 -m http.server 4173 --directory wizard-deck-v2-37
+python3 -m http.server 4173 --directory credenciales
 ```
 
-Después visita <http://127.0.0.1:4173/>.
+Luego visita `http://127.0.0.1:4173/`.
 
-## Estructura
+También puede abrirse `index.html` directamente, pero un servidor estático reproduce mejor el entorno de publicación.
 
-- `index.html` — narrativa y composición de las ocho paradas visibles.
-- `data.js` — catálogo, videos, casos y fuentes de verdad editoriales.
-- `script.js` — navegación, estado, reproducción y comportamiento responsive.
-- `styles.css` y `experience-v2.css` — identidad visual, layouts y movimiento.
-- `assets/` — logos, iconos, video cinematográfico de portada, videos de capítulos, recorridos de producto y película del epílogo.
-- `downloads/` — resumen imprimible y contexto preparado para IA.
+## Dónde editar
 
-## Productos con recorrido real
+- Narrativa, manifiesto del equipo, flujo y composición de las ocho paradas: `index.html`.
+- Industrias, máquinas, videos por producto y URL de contacto: `data.js`.
+- Interacciones y estado: `script.js`.
+- Tokens visuales, layouts, responsive y movimiento: `styles.css`, en especial las variables de `:root`.
 
-Pulse, Sprint, Agent, Core, Arkana, Clone U, Coach, Squad, Connect y Nexus cuentan con video suministrado por Wizard. Vault permanece marcado como material pendiente; no se simula una demo.
+La lista `products` de `data.js` alimenta el catálogo del capítulo 05. Incluye once productos agrupados como Entrada —Pulse, Sprint, Core y Agent—, Operación —Squad, Vault, Arkana, Clone U y Coach— y Fidelización —Nexus y Connect—. Nexus conserva un tratamiento negro dentro del cierre del proceso; Connect mantiene el acento morado de Fidelización. Arkana usa un monograma temporal porque todavía no se proporcionó un icono oficial. No dupliques esas descripciones en otro archivo.
 
-Agent conserva el acceso externo a [The Orb](https://themagicorb.netlify.app/) dentro de su ficha.
+La lista `productVideos` declara una ranura para cada una de las once máquinas. Ya no existe una videoteca independiente: al elegir una máquina, su ficha se convierte en un hero con nombre, descripción y el video correspondiente como evidencia principal. Diez productos tienen MP4 real en `assets/products/`; Vault mantiene honestamente «Video en preparación». Cuando llegue ese archivo, basta completar su `src`; el video correrá silenciado, en loop, con `playsinline`, `preload="metadata"`, pausa fuera de escena y fallback bajo movimiento reducido.
 
-## Portada
+Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el demo externo `https://themagicorb.netlify.app/` en otra pestaña con `noopener noreferrer`; el MP4 del producto sigue siendo el elemento visual principal y el vínculo también funciona con teclado.
 
-La apertura usa el video 1920×1080 de astronauta + robot suministrado por Wizard. La película corre silenciada sólo mientras la portada está visible; la firma Wizard ocupa el riel inferior y el encuadre móvil conserva a ambos personajes sin depender del antiguo canvas WebGL.
+## Assets oficiales utilizados
 
-## Sistema editorial
+- `assets/wizard-logo.png` — firma horizontal web de `https://www.wizard-ai.mx/assets/wiz-logo-Xd9NoMb2.png`, verificada contra el máster suministrado `Logo_Wizard_final nvo.png` (10,000 × 3,503 px). Se conserva la versión web de 1,920 × 672 px para evitar decodificar un lienzo de 35 MP en cada vista.
+- `assets/cover/astronaut-robot-booth.mp4` — video 1920×1080, 9.96 s y 5.5 MB suministrado directamente por Wizard para la portada. Presenta al astronauta y al robot completos, corre en loop silencioso sólo mientras la portada está visible y conserva el primer cuadro bajo movimiento reducido.
+- `assets/brand/wizard-mascot-clouds.png` — copia byte a byte del original suministrado `Cerebro mago entre nubes brillantes.png` (1,254 × 1,254 px). Se usa como firma narrativa en “Somos Wizard”.
+- `assets/icons/*.svg` — diez iconos oficiales recuperados de `https://www.wizard-ai.mx/icons/`.
+- `assets/robot-cumbia.mp4` — video 1920×1080 y 8 s suministrado directamente por Wizard para el capítulo de la revolución de la IA; corre en loop silencioso, se pausa fuera de escena y respeta la preferencia de reducir movimiento.
+- `assets/astronaut-haircut.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 02; se integra en el campo izquierdo, se funde hacia la cuadrícula y corre sin audio solo mientras la escena está visible.
+- `assets/wizard-cables.mp4` — video 1920×1080 suministrado por Wizard para “Somos Wizard”; convierte el paso de cables sueltos a orden en atmósfera de fondo, con overlay editorial, loop silencioso y pausa fuera de escena.
+- `assets/applications-business-ads.mp4` — recurso histórico de la V2 inicial; permanece en el paquete pero ya no se carga en la secuencia actual.
+- `assets/robot-microchip-cereal.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 04; ocupa el canvas completo detrás de la cadena operativa y corre en loop silencioso sólo mientras la escena está visible.
+- `assets/products/arkana-product-demo.mp4` — video 1914×914 y 134.90 s suministrado por Wizard para Arkana; optimizado a H.264 High / 30 fps, sin pista de audio y con `faststart` para reproducción web.
+- `assets/products/agent-orb.mp4` — video 1914×914 y 110.70 s suministrado por Wizard para Agent / The Orb; optimizado a H.264 High / 30 fps, sin pista de audio y con `faststart` para reproducción web.
+- `assets/team-pixel-icons.svg` — sprite local de doce símbolos 8-bit para las especialidades del equipo; hereda el color del sistema y no necesita una librería de iconos.
+- `assets/outro/wizard-future-robot.mp4` — video 1920×1080 suministrado por Wizard y reutilizado del cierre aprobado de Digital Stories; ocupa el epílogo a sangre, corre silenciado sólo mientras la escena está visible y se detiene bajo movimiento reducido.
 
-La V2.45 unifica las ocho paradas con una gramática sólida: premisas blancas, señales en verde Wizard canónico, riel técnico compacto, paneles traslúcidos y cortes de esquina compartidos. Es una capa visual; no altera el orden, la información, los productos, los casos ni las descargas. El outline queda reservado para el cierre “LET’S CONJURE THE FUTURE”. El barrido de entrada ocurre una sola vez en escritorio y se desactiva en móvil y con `prefers-reduced-motion`.
+El PSD `Logo_Wizard - copia.psd` se conserva como fuente maestra externa y no se sirve en el navegador. Los archivos utilizados mantienen proporciones, colores y composición originales; no se redibujaron, recortaron ni recolorearon.
 
-## Epílogo
+## Portada cinematográfica
 
-El último slide adapta la arquitectura cinematográfica del cierre de Digital Stories: video full-bleed, headline `LET’S / CONJURE / THE FUTURE`, firma Wizard y una barra compartida para descargar el PDF imprimible o el Markdown preparado para IA.
+- El video ocupa el lienzo completo en escritorio; en móvil se contiene sobre negro para conservar simultáneamente al astronauta y al robot.
+- La firma Wizard vive en la reserva inferior y los rieles `00 / WIZARD`, `AGENCIA DE IA APLICADA` y `CREATIVIDAD · IA · CÓDIGO` permanecen como HTML/CSS.
+- No hay canvas ni interacción paralela en la portada. `IntersectionObserver` y `visibilitychange` pausan el video fuera de escena; `prefers-reduced-motion: reduce` conserva el primer cuadro.
+- `assets/vendor/tubes1.min.js` y su aviso de licencia permanecen como recurso histórico no cargado; ver `THIRD_PARTY_NOTICES.md`.
 
-## Comportamiento
+## Títulos editoriales
 
-- HTML, CSS y JavaScript sin proceso de compilación.
-- Videos silenciados, en loop y con un solo recorrido activo.
-- Pausa fuera de escena y soporte para `prefers-reduced-motion`.
-- Navegación completa por mouse, tacto y teclado.
-- Layout validado en escritorio, laptop y móvil.
+- Los títulos de las siete paradas posteriores a portada se presentan como `h1`/`h2` o proposición final HTML con el sistema tipográfico del deck. Durante el recorrido usan contraste sólido blanco / verde Wizard; únicamente “CONJURE” conserva outline en el epílogo.
+- No requieren canvas, textura, hover, clic ni movimiento para leerse.
+- La jerarquía depende únicamente de escala, peso, color y composición responsive.
+
+## Referencias editoriales no servidas
+
+Los archivos conservados en `assets/social/` y `assets/editorial/` documentan las referencias creativas entregadas por Wizard, pero no se cargan en el DOM ni se muestran como fondos, recortes o slides.
+
+Su lenguaje visual se tradujo a sistemas nativos HTML/CSS: reactor de señales, campo de industrias, bus de capacidades, ruta de sistema, cadena de proceso, topología de máquinas y cierre conversacional. Así cada composición responde al viewport y ningún mensaje depende de un encuadre fijo dentro de un JPEG.
+
+## Qué es ilustrativo
+
+- Los recursos gráficos de revolución, industrias, capacidades, proceso, fuga, topología y cierre son composiciones conceptuales en HTML/CSS.
+- La cadena del capítulo 04 muestra momentos y acciones posibles como explicación editorial. No representa una automatización ya configurada.
+- No hay IA, scraping, mailing, CRM, ERP, envío de correo ni WhatsApp operando detrás de la presentación.
+- Diez máquinas muestran video real. Vault queda `[PENDIENTE]` y su hero declara ese estado sin simular una demo ni un reproductor.
+
+## Controles
+
+- Portada: muestra la película de astronauta + robot con firma Wizard y rieles técnicos; la cabecera completa está visible desde este momento y declara la portada como `00`. Con movimiento reducido, el video conserva su primer cuadro.
+- Tracker segmentado 00–07, lectura compacta de posición y Anterior/Siguiente comparten la cabecera; la antigua hilera horizontal, los accesos directos y los controles flotantes fueron retirados.
+- Controles Anterior / Siguiente en cabecera: recorren ocho paradas semánticas —portada `00` + capítulos `01–07`—; cada clic muestra un capítulo completo y el total no cambia con el viewport. Los enlaces profundos se realinean después de construir el contenido dinámico.
+- Secuencia visual: portada oscura y siete capítulos compactos; cada parada conserva una función narrativa distinta.
+- Las escenas claras usan gris mineral `#D7DAD4` para que el verde eléctrico conserve contraste durante la videollamada; negro, blanco, verde y cian se asignan por jerarquía y estado, no como decoración.
+- Catálogo: clic/toque y flechas cuando el selector tiene foco.
+- Selector de máquinas: número, nombre y descriptor mantienen tamaño legible; el descriptor puede ocupar dos líneas y nunca se reemplaza por elipsis.
+- Capítulo 03: los doce oficios incluyen icono 8-bit; hover y foco amplían la especialidad sin abrir otra interfaz. En móvil no se aplica escala.
+- Capítulo 04: Generación, Análisis, Automatización, Interacción y Desarrollo aparecen una sola vez como cinco motores en una banda compacta; debajo, Entrada → Operación → Fidelización explican los tres momentos del negocio.
+- Capítulo 05: el selector horizontal cambia un único hero de producto; cada máquina concentra su futuro video, icono, nombre, descripción y relación operativa. El catálogo y la evidencia audiovisual ocupan toda la altura restante, sin footer secundario.
+- Cues de conversación: integrados en cada composición; no existen slides de guion duplicados, acordeones ni menús desplegables.
+- Capítulo 07: una película full-bleed, headline sólido–outline y firma Wizard cierran con “Let’s conjure the future”. PDF y Markdown comparten una barra inferior con acciones diferenciadas en verde y cian.
+- Movimiento: respeta `prefers-reduced-motion`.
 
 ## Publicación
 
-Versión pública `v2-45`, publicación 81:
+El sitio se entrega como publicación estática versionada. La V1 permanece recuperable como versión pública 32 y la V2 se publica como una versión nueva del mismo Site.
 
-<https://wizard-credenciales-emilio.robust-hare-3246.chatgpt.site/?v=v2-45#cover>
+## V2.46 · Copy comercial, fundadores y secuencia
 
-La carpeta conserva el nombre estable `wizard-deck-v2-37/` para no romper el enlace ya entregado. Su contenido corresponde a la versión V2.45.
-
-Los claims, activos y material de clientes deben conservar su fuente y autorización. No presentar placeholders como resultados medidos.
+- El slide 02 presenta la IA como una transformación transversal a industrias y profesiones, con un remate orientado a la adopción.
+- El slide 03 incorpora un dossier accesible de Eduardo Miller y Emilio Miller: botón discreto, retratos aprobados, biografías editoriales, cierre por botón, fondo o Escape y composición responsive.
+- El manifiesto se concentra en entender el negocio, reinventar adquisición / operación / relación comercial y construir sistemas inteligentes que conecten, automaticen y conviertan datos en decisiones.
+- El slide 04 conserva una sola pantalla e integra 24 aplicaciones concretas —ocho por momento— con una promesa comercial visible para Conseguir clientes, Atender y operar y Hacer que regresen.
+- Casos de éxito pasa a ser el capítulo 05 y Productos Wizard el capítulo 06. El epílogo sigue siendo la parada 07.
+- Las descargas del epílogo reducen altura y opacidad para dejar visible la película sin perder área táctil.

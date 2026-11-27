@@ -104,3 +104,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - El slide 04 conserva una sola pantalla e integra 24 aplicaciones concretas —ocho por momento— con una promesa comercial visible para Conseguir clientes, Atender y operar y Hacer que regresen.
 - Casos de éxito pasa a ser el capítulo 05 y Productos Wizard el capítulo 06. El epílogo sigue siendo la parada 07.
 - Las descargas del epílogo reducen altura y opacidad para dejar visible la película sin perder área táctil.
+
+## V2.47 · Marco técnico compartido
+
+- El capítulo 04 recupera el mismo perímetro técnico de los demás slides: líneas verticales, remates de esquina y señales verdes, sin cambiar su video full-bleed ni la composición del proceso.
+- El capítulo 07 conserva el video a sangre y dibuja el mismo marco a la altura de los gutters del deck; el overlay no reduce, recorta ni intercepta el contenido o las descargas.
+- En móvil se compactan los remates de esquina y se conserva el encuadre completo, sin overflow horizontal.

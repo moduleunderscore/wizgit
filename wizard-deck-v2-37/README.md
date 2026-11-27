@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.45**: revisión actual. Conserva el tracker `00–07`, la estructura y toda la información; unifica todas las señales Wizard en el verde canónico `#39FF14` y presenta sólidos todos los titulares del recorrido. El outline queda reservado exclusivamente para “CONJURE” en el epílogo. La portada continúa sin la franja “SEÑAL ACTIVA”; integra Generación, Análisis, Automatización, Interacción y Desarrollo una sola vez como cinco motores en el proceso 04, recorre máquinas / casos a `05 / 06` y cierra con el epílogo cinematográfico 07 “Let’s conjure the future”, más las descargas PDF y Markdown.
+- **V2.50**: revisión actual. Conserva el tracker `00–07`, la estructura y toda la información; el capítulo 03 convierte la escultura cinética en un campo audiovisual full-bleed, elimina los paños grises y presenta “WIZARD.” en outline verde con el gesto mágico de destellos usado en Encuesta Wizard. Los demás titulares permanecen sólidos y el outline editorial del cierre no cambia.
 
 ## Cómo abrirla
 
@@ -122,3 +122,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - El capítulo 03 sustituye el video de cables por la escultura cinética abstracta suministrada por Wizard.
 - El nuevo MP4 mantiene el mismo mecanismo: `autoplay` silencioso, loop, reproducción inline, pausa fuera de escena y video `cover` dentro del frame.
 - La composición, el manifiesto, el equipo, el maguito y el acceso a biografías no cambian.
+
+## V2.50 · Campo completo y firma mágica
+
+- La escultura cinética ocupa todo el ancho del viewport detrás del frame técnico; se eliminan los márgenes y paneles grises del capítulo 03.
+- El velo se aligera y el video gana brillo y escala para recuperar presencia sin sacrificar la lectura del manifiesto o del equipo.
+- “WIZARD.” usa outline verde y diez destellos CSS con el ritmo de Encuesta Wizard. Bajo `prefers-reduced-motion` los destellos desaparecen y el rótulo permanece legible y estático.

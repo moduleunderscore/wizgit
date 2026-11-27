@@ -15355,3 +15355,82 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   background: transparent;
 }
 
+/* V2.57 · More breathing room in the process cards.
+ * The commercial promise and the eight benefits remain compact enough for a
+ * single screen, but gain a clearer reading rhythm and a modest type increase. */
+@media (min-width: 821px) {
+  .chapter--map .process-card {
+    padding: clamp(0.88rem, 1.14vw, 1.16rem);
+  }
+
+  .chapter--map .process-card__head {
+    padding-bottom: clamp(0.72rem, 1.05vw, 0.92rem);
+  }
+
+  .chapter--map .process-card h3 {
+    margin: clamp(0.72rem, 1vh, 0.9rem) 0 clamp(0.4rem, 0.62vh, 0.52rem);
+    line-height: 0.9;
+  }
+
+  .chapter--map .process-card__promise {
+    margin-bottom: clamp(0.62rem, 1vh, 0.82rem);
+    line-height: 1.32;
+  }
+
+  .chapter--map .process-card__steps {
+    row-gap: 0.12rem;
+  }
+
+  .chapter--map .process-card__steps li {
+    padding: clamp(0.28rem, 0.45vh, 0.38rem) 0 clamp(0.28rem, 0.45vh, 0.38rem) 0.82rem;
+    font-size: clamp(0.64rem, 0.72vw, 0.78rem);
+    line-height: 1.18;
+  }
+
+  .chapter--map .process-card__steps li::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 820px) {
+  .chapter--map .process-chain {
+    gap: 0.78rem;
+  }
+
+  .chapter--map .process-card {
+    column-gap: 0.68rem;
+    padding: 0.48rem 0.64rem 0.48rem 0.72rem;
+  }
+
+  .chapter--map .process-card__head {
+    padding-bottom: 0.34rem;
+  }
+
+  .chapter--map .process-card h3 {
+    margin-top: 0.34rem;
+    line-height: 0.96;
+  }
+
+  .chapter--map .process-card__promise {
+    margin-top: 0.24rem;
+    line-height: 1.24;
+  }
+
+  .chapter--map .process-card__steps {
+    column-gap: 0.5rem;
+    row-gap: 0.08rem;
+  }
+
+  .chapter--map .process-card__steps li {
+    padding: 0.14rem 0 0.14rem 0.54rem;
+    font-size: clamp(0.46rem, 1.85vw, 0.54rem);
+    line-height: 1.18;
+  }
+
+  .chapter--map .process-card__steps li::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+

@@ -164,3 +164,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 
 - Se elimina “9 profesiones · operación conectada” del bloque de copy.
 - El título, el párrafo y el mapa de nueve profesiones permanecen intactos; el espacio recuperado mejora la lectura sin cambiar la composición responsive.
+
+## V2.57 · Cards de proceso con mejor ritmo
+
+- Las tres cards del capítulo 04 ganan separación entre encabezado, título, promesa y lista de beneficios.
+- Los 24 beneficios suben ligeramente de tamaño y reciben más aire vertical sin volver a introducir paneles estirados o espacio muerto.
+- La retícula móvil conserva las dos columnas internas y adapta el mismo ritmo a pantallas altas y cortas sin eliminar contenido.

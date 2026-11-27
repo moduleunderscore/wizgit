@@ -159,3 +159,8 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - El video del capítulo 07 deja de pertenecer al contenedor de contenido y pasa a ser una capa directa del slide, igual que el fondo audiovisual del capítulo 04.
 - La película cubre todo el ancho y alto disponible con `object-fit: cover`; el velo, el marco técnico, la firma y las descargas viven en capas independientes por encima.
 - En movimiento reducido el video conserva el cuadro inicial a pantalla completa. La navegación, el copy y los destinos de PDF / Markdown no cambian.
+
+## V2.56 · Slide 02 sin rótulo redundante
+
+- Se elimina “9 profesiones · operación conectada” del bloque de copy.
+- El título, el párrafo y el mapa de nueve profesiones permanecen intactos; el espacio recuperado mejora la lectura sin cambiar la composición responsive.

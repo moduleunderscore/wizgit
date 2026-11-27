@@ -40,7 +40,8 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 - `assets/icons/*.svg` — diez iconos oficiales recuperados de `https://www.wizard-ai.mx/icons/`.
 - `assets/robot-cumbia.mp4` — video 1920×1080 y 8 s suministrado directamente por Wizard para el capítulo de la revolución de la IA; corre en loop silencioso, se pausa fuera de escena y respeta la preferencia de reducir movimiento.
 - `assets/astronaut-haircut.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 02; se integra en el campo izquierdo, se funde hacia la cuadrícula y corre sin audio solo mientras la escena está visible.
-- `assets/wizard-cables.mp4` — video 1920×1080 suministrado por Wizard para “Somos Wizard”; convierte el paso de cables sueltos a orden en atmósfera de fondo, con overlay editorial, loop silencioso y pausa fuera de escena.
+- `assets/wizard-kinetic-sculpture.mp4` — video 1920×1080, 8 s y 2.9 MB suministrado por Wizard para “Somos Wizard”; presenta una escultura cinética abstracta como atmósfera de fondo, con overlay editorial, loop silencioso y pausa fuera de escena. SHA-256: `1d55b0cb5a913345e0e13958626643a4b485ef2aa9899bb0493ee7fd75a1462f`.
+- `assets/wizard-cables.mp4` — recurso histórico del capítulo 03; permanece en el paquete para reversión, pero ya no se carga en la secuencia publicada.
 - `assets/applications-business-ads.mp4` — recurso histórico de la V2 inicial; permanece en el paquete pero ya no se carga en la secuencia actual.
 - `assets/robot-microchip-cereal.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 04; ocupa el canvas completo detrás de la cadena operativa y corre en loop silencioso sólo mientras la escena está visible.
 - `assets/products/arkana-product-demo.mp4` — video 1914×914 y 134.90 s suministrado por Wizard para Arkana; optimizado a H.264 High / 30 fps, sin pista de audio y con `faststart` para reproducción web.
@@ -115,3 +116,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 
 - “Ver bio” deja de interrumpir el párrafo de experiencia y se integra al bloque visual del maguito de Wizard.
 - El botón queda centrado bajo la nube en escritorio y móvil; conserva el mismo diálogo nativo, navegación por teclado y retorno de foco.
+
+## V2.49 · Escultura cinética en Somos Wizard
+
+- El capítulo 03 sustituye el video de cables por la escultura cinética abstracta suministrada por Wizard.
+- El nuevo MP4 mantiene el mismo mecanismo: `autoplay` silencioso, loop, reproducción inline, pausa fuera de escena y video `cover` dentro del frame.
+- La composición, el manifiesto, el equipo, el maguito y el acceso a biografías no cambian.

@@ -153,3 +153,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - Las tres cards del capítulo 04 dejan de estirarse hasta llenar el alto disponible y pasan a medir únicamente lo que ocupan encabezado, título, promesa y ocho beneficios.
 - Se elimina la fila flexible heredada que expandía la promesa y empujaba los beneficios al fondo. En escritorio las tres cards conservan altura idéntica y una separación breve de lectura; en móvil se restaura la retícula lateral compacta sin huecos inferiores.
 - No cambia el copy, el video, los colores de etapa, la línea de continuidad ni la densidad tipográfica.
+
+## V2.55 · Video completo en el cierre
+
+- El video del capítulo 07 deja de pertenecer al contenedor de contenido y pasa a ser una capa directa del slide, igual que el fondo audiovisual del capítulo 04.
+- La película cubre todo el ancho y alto disponible con `object-fit: cover`; el velo, el marco técnico, la firma y las descargas viven en capas independientes por encima.
+- En movimiento reducido el video conserva el cuadro inicial a pantalla completa. La navegación, el copy y los destinos de PDF / Markdown no cambian.

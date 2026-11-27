@@ -15310,3 +15310,48 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.55 · Full-bleed epilogue film.
+ * The closing video now follows the same scene architecture as chapter 04:
+ * media and optical veil belong to the slide, while the technical frame and
+ * the interactive content remain on a separate foreground layer. */
+.chapter--epilogue {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.chapter--epilogue > .epilogue-stage__media,
+.chapter--epilogue > .epilogue-stage__veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+.chapter--epilogue > .epilogue-stage__media {
+  z-index: 0;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border: 0;
+  border-radius: 0;
+}
+
+.chapter--epilogue > .epilogue-stage__veil {
+  z-index: 1;
+}
+
+.chapter.chapter--epilogue > .chapter__frame.epilogue-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  margin: 0;
+  background: transparent;
+}
+

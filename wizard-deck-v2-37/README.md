@@ -170,3 +170,8 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - Las tres cards del capítulo 04 ganan separación entre encabezado, título, promesa y lista de beneficios.
 - Los 24 beneficios suben ligeramente de tamaño y reciben más aire vertical sin volver a introducir paneles estirados o espacio muerto.
 - La retícula móvil conserva las dos columnas internas y adapta el mismo ritmo a pantallas altas y cortas sin eliminar contenido.
+
+## V2.58 · Slide 01 sin rótulos accesorios
+
+- Se retira la fila “Voz / Imagen / Datos / Operación” del capítulo 01.
+- Titular, contexto, pregunta y video permanecen intactos; la columna editorial termina directamente en la pregunta principal.

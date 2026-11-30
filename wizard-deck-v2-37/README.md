@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.65**: revisión actual. El capítulo 05 trabaja a dos velocidades: “Todos” conserva el recap rápido de seis soluciones y cada filtro abre tres expedientes con contexto ampliado y un visor preparado para foto o video. El visor resuelve medios desde el caso enlazado por `evidenceReference`; mientras no exista material aprobado muestra un estado `[PENDIENTE]` explícito. La película cinética, los quince registros verificables y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
+- **V2.65**: revisión actual. El capítulo 05 trabaja a dos velocidades: “Todos” conserva el recap rápido de seis soluciones y cada filtro abre tres expedientes con contexto ampliado, tres componentes verificados del caso y un visor preparado para foto o video. El visor resuelve medios desde el caso enlazado por `evidenceReference`; mientras no exista material aprobado muestra un estado `[PENDIENTE]` explícito. La película cinética, los quince registros verificables y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
 
 ## Cómo abrirla
 

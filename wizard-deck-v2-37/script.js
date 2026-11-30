@@ -1737,6 +1737,8 @@
       grid.innerHTML = selected.map((item, index) => {
         const accent = accents[item.category] || '#39ff14';
         if (!isRecap) {
+          const caseRecord = resolveCase(item);
+          const scope = (caseRecord?.scope || []).slice(0, 3);
           return `
             <article
               class="achievement-card achievement-card--detail"
@@ -1756,7 +1758,17 @@
                   <strong>${escapeHtml(item.mainValue)}</strong>
                   <span>${escapeHtml(item.unit)}</span>
                 </div>
-                <p>${escapeHtml(item.expandedDescription)}</p>
+                <div class="achievement-card__detail-narrative">
+                  <p>${escapeHtml(item.expandedDescription)}</p>
+                  ${scope.length ? `
+                    <div class="achievement-card__scope">
+                      <span>COMPONENTES DEL CASO /</span>
+                      <ul aria-label="Componentes instalados para ${escapeHtml(item.client)}">
+                        ${scope.map((entry) => `<li>${escapeHtml(entry)}</li>`).join('')}
+                      </ul>
+                    </div>
+                  ` : ''}
+                </div>
               </div>
               <footer class="achievement-card__detail-footer">
                 <span>SISTEMA VERIFICADO</span>

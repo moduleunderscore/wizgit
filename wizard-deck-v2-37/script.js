@@ -1533,6 +1533,145 @@
     activate(0);
   }
 
+  function initCaseExperience() {
+    const chapter = $('.chapter--cases');
+    const original = $('[data-case-original]', chapter || document);
+    const achievements = $('[data-case-achievements]', chapter || document);
+    if (!chapter || !original || !achievements) return;
+
+    const requestedVersion = DATA.caseExperience?.activeVersion;
+    const activeVersion = requestedVersion === 'original' ? 'original' : 'achievements';
+    const showAchievements = activeVersion === 'achievements';
+
+    original.hidden = showAchievements;
+    achievements.hidden = !showAchievements;
+    original.setAttribute('aria-hidden', String(showAchievements));
+    achievements.setAttribute('aria-hidden', String(!showAchievements));
+    chapter.dataset.caseExperience = activeVersion;
+  }
+
+  function initCaseAchievements() {
+    const root = $('[data-case-achievements]');
+    const filtersRoot = $('[data-achievement-filters]', root || document);
+    const grid = $('[data-achievement-grid]', root || document);
+    const count = $('[data-achievement-count]', root || document);
+    const filters = DATA.caseAchievementFilters || [];
+    const allowedStates = new Set(DATA.caseExperience?.publicValidationStates || ['verified']);
+    const achievements = (DATA.caseAchievements || [])
+      .filter((item) => item.visible && allowedStates.has(item.validationState))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    if (!root || !filtersRoot || !grid || !filters.length || !achievements.length) return;
+
+    const accents = {
+      acquisition: '#39ff14',
+      conversion: '#38c6f4',
+      operation: '#7aa7ff',
+      retention: '#8c78ff',
+      creativity: '#ff62d4',
+    };
+    let activeFilter = 'all';
+
+    const logoMarkup = (item) => {
+      const logos = item.logos?.length
+        ? item.logos
+        : item.logo
+          ? [{ src: item.logo, label: item.client, className: '' }]
+          : [];
+      if (!logos.length) return `<span class="achievement-card__monogram">${escapeHtml(item.client.slice(0, 2).toUpperCase())}</span>`;
+      return `<span class="achievement-card__logos${logos.length > 1 ? ' is-multiple' : ''}">
+        ${logos.map((logo) => `<img src="${escapeHtml(logo.src)}" alt="" class="${escapeHtml(logo.className || '')}" loading="eager" decoding="async">`).join('')}
+      </span>`;
+    };
+
+    const renderCards = () => {
+      const selected = activeFilter === 'all'
+        ? achievements.filter((item) => item.featured).slice(0, 6)
+        : achievements.filter((item) => item.category === activeFilter);
+
+      grid.classList.remove('is-ready');
+      grid.dataset.density = selected.length > 3 ? 'double' : 'single';
+      grid.dataset.category = activeFilter;
+      grid.innerHTML = selected.map((item, index) => {
+        const accent = accents[item.category] || '#39ff14';
+        return `
+          <article
+            class="achievement-card"
+            data-achievement-id="${escapeHtml(item.id)}"
+            data-achievement-category="${escapeHtml(item.category)}"
+            tabindex="0"
+            aria-label="${escapeHtml(`${item.client}: ${item.mainValue}. ${item.shortDescription}`)}"
+            style="--achievement-accent: ${accent}; --achievement-delay: ${index * 42}ms"
+          >
+            <header class="achievement-card__head">
+              <span>${twoDigits(index + 1)}</span>
+              <strong>${escapeHtml(item.categoryLabel)}</strong>
+            </header>
+            <div class="achievement-card__value">
+              <strong>${escapeHtml(item.mainValue)}</strong>
+              <span>${escapeHtml(item.unit)}</span>
+            </div>
+            <p>${escapeHtml(item.shortDescription)}</p>
+            <footer class="achievement-card__brand">
+              ${logoMarkup(item)}
+              <span><small>EVIDENCIA /</small><strong>${escapeHtml(item.client)}</strong></span>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      if (count) count.textContent = `${twoDigits(selected.length)} LOGROS EN VISTA`;
+      grid.scrollTo({ left: 0, behavior: 'auto' });
+      requestAnimationFrame(() => grid.classList.add('is-ready'));
+    };
+
+    const activateFilter = (filterId, moveFocus = false) => {
+      activeFilter = filters.some((filter) => filter.id === filterId) ? filterId : 'all';
+      const buttons = $$('[data-achievement-filter]', filtersRoot);
+      buttons.forEach((button) => {
+        const isActive = button.dataset.achievementFilter === activeFilter;
+        button.setAttribute('aria-selected', String(isActive));
+        button.tabIndex = isActive ? 0 : -1;
+      });
+      filtersRoot.dataset.activeFilter = activeFilter;
+      renderCards();
+      if (moveFocus) buttons.find((button) => button.dataset.achievementFilter === activeFilter)?.focus();
+    };
+
+    filtersRoot.innerHTML = filters.map((filter, index) => `
+      <button
+        type="button"
+        role="tab"
+        class="achievement-filter"
+        data-achievement-filter="${escapeHtml(filter.id)}"
+        aria-selected="${index === 0}"
+        tabindex="${index === 0 ? 0 : -1}"
+      >
+        <span>${twoDigits(index)}</span>
+        <strong>${escapeHtml(filter.label)}</strong>
+      </button>
+    `).join('');
+
+    const filterButtons = $$('[data-achievement-filter]', filtersRoot);
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => activateFilter(button.dataset.achievementFilter));
+    });
+    filtersRoot.addEventListener('keydown', (event) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const currentIndex = Math.max(0, filterButtons.findIndex((button) => button.dataset.achievementFilter === activeFilter));
+      const nextIndex = event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? filterButtons.length - 1
+          : event.key === 'ArrowRight'
+            ? (currentIndex + 1) % filterButtons.length
+            : (currentIndex - 1 + filterButtons.length) % filterButtons.length;
+      activateFilter(filterButtons[nextIndex].dataset.achievementFilter, true);
+    });
+
+    activateFilter('all');
+  }
+
   function initCases() {
     const showcase = $('[data-case-showcase]');
     const cases = DATA.cases || [];
@@ -2098,7 +2237,9 @@
   initCarousel();
   initMap();
   initMachines();
+  initCaseExperience();
   initCases();
+  initCaseAchievements();
   initContact();
   initDiscoveryBrief();
   initFounderBio();

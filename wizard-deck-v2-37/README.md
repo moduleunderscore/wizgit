@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.51**: revisión actual. Conserva el tracker `00–07`, la estructura y toda la información; el capítulo 04 presenta sus 24 aplicaciones como highlights de dos a cuatro palabras y elimina la declaración “11 máquinas Wizard para la era post digital”. El capítulo 03 mantiene el campo audiovisual y la firma mágica de V2.50.
+- **V2.60**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; el capítulo 05 activa un muro de logros verificables con seis highlights iniciales y filtros por categoría. El componente anterior permanece completo y recuperable mediante `caseExperience.activeVersion`.
 
 ## Cómo abrirla
 
@@ -182,3 +182,10 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - Vault sustituye su estado “Video en preparación” por el MP4 aprobado suministrado por Wizard.
 - El video conserva el stage responsive de los otros diez productos: encuadre completo, reproducción silenciosa en loop, pausa fuera de escena y fallback bajo movimiento reducido.
 - El catálogo audiovisual queda completo: once máquinas, once videos reales y ningún placeholder de producto.
+
+## V2.60 · Casos como muro de logros
+
+- La nueva variante se activa con `caseExperience.activeVersion: "achievements"`; cambiarla a `"original"` restaura el selector anterior sin eliminar código, contenido, estilos ni assets.
+- `caseAchievements` centraliza cliente, categoría, valor, unidad, descripciones, logo, evidencia, tipo, validación, visibilidad, featured y orden.
+- La vista pública exige `visible: true` y `validationState: "verified"`. Las cifras `490`, `≈600` y `≈30` permanecen en borrador oculto hasta contar con evidencia corroborada.
+- “Todos” muestra seis señales en `3 × 2`; cada filtro revela tres logros verificados. En móvil, filtros y cards usan navegación horizontal contenida.

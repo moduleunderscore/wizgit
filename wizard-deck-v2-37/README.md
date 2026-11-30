@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.68**: revisión actual. El capítulo se presenta directamente como “Casos de éxito” y los expedientes eliminan el rótulo repetido “Sistema verificado”. El footer conserva únicamente la identidad del cliente; recap, filtros, visor, contexto y componentes permanecen intactos.
+- **V2.69**: revisión actual. Las quince cards públicas incorporan un solo dato verificable de alcance —sitios, marcas, roles, frentes o momentos conectados— como numeralia de capacidad instalada. Las cifras de resultado pendientes permanecen bloqueadas y fuera de publicación.
 
 ## Cómo abrirla
 

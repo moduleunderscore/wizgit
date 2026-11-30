@@ -1644,6 +1644,21 @@
       </span>`;
     };
 
+    const proofMarkup = (item) => {
+      const point = (item.proofPoints || [])[0];
+      if (!point?.value || !point?.label) return '';
+      return `
+        <div
+          class="achievement-card__proof"
+          role="note"
+          aria-label="Dato verificable: ${escapeHtml(`${point.value} ${point.label}`)}"
+        >
+          <strong>${escapeHtml(point.value)}</strong>
+          <span>${escapeHtml(point.label)}</span>
+        </div>
+      `;
+    };
+
     const resolveCase = (item) => {
       const reference = item.evidenceReference || '';
       if (!reference.startsWith('cases:')) return null;
@@ -1757,6 +1772,7 @@
                 <div class="achievement-card__value">
                   <strong>${escapeHtml(item.mainValue)}</strong>
                   <span>${escapeHtml(item.unit)}</span>
+                  ${proofMarkup(item)}
                 </div>
                 <div class="achievement-card__detail-narrative">
                   <p>${escapeHtml(item.expandedDescription)}</p>
@@ -1792,6 +1808,7 @@
             <div class="achievement-card__value">
               <strong>${escapeHtml(item.mainValue)}</strong>
               <span>${escapeHtml(item.unit)}</span>
+              ${proofMarkup(item)}
             </div>
             <p>${escapeHtml(item.shortDescription)}</p>
             <footer class="achievement-card__brand">

@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.60**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; el capítulo 05 activa un muro de logros verificables con seis highlights iniciales y filtros por categoría. El componente anterior permanece completo y recuperable mediante `caseExperience.activeVersion`.
+- **V2.61**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; el capítulo 05 presenta el muro de logros sobre una película cinética de maquinaria a sangre. El componente anterior permanece completo y recuperable mediante `caseExperience.activeVersion`.
 
 ## Cómo abrirla
 
@@ -41,6 +41,7 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 - `assets/robot-cumbia.mp4` — video 1920×1080 y 8 s suministrado directamente por Wizard para el capítulo de la revolución de la IA; corre en loop silencioso, se pausa fuera de escena y respeta la preferencia de reducir movimiento.
 - `assets/astronaut-haircut.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 02; se integra en el campo izquierdo, se funde hacia la cuadrícula y corre sin audio solo mientras la escena está visible.
 - `assets/wizard-kinetic-sculpture.mp4` — video 1920×1080, 8 s y 2.9 MB suministrado por Wizard para “Somos Wizard”; presenta una escultura cinética abstracta como atmósfera de fondo, con overlay editorial, loop silencioso y pausa fuera de escena. SHA-256: `1d55b0cb5a913345e0e13958626643a4b485ef2aa9899bb0493ee7fd75a1462f`.
+- `assets/cases/kinetic-machine-background.mp4` — video 1920×1080, 8 s y 3.5 MB suministrado por Wizard para el capítulo 05; ocupa el slide completo detrás del muro de logros, conserva un velo óptico de lectura, corre en loop silencioso sólo mientras la escena está visible y se detiene en el primer cuadro bajo movimiento reducido. SHA-256: `9a46040f19c0c4840e688629bcfbe5dfc8980daef203a45686057d825620dcbe`.
 - `assets/wizard-cables.mp4` — recurso histórico del capítulo 03; permanece en el paquete para reversión, pero ya no se carga en la secuencia publicada.
 - `assets/applications-business-ads.mp4` — recurso histórico de la V2 inicial; permanece en el paquete pero ya no se carga en la secuencia actual.
 - `assets/robot-microchip-cereal.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 04; ocupa el canvas completo detrás de la cadena operativa y corre en loop silencioso sólo mientras la escena está visible.

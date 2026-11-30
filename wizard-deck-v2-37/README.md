@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.62**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; el capítulo 05 presenta el muro de logros sobre una película cinética de maquinaria a sangre con un velo, superficie general y cards más transparentes para que el metraje tenga presencia real. El componente anterior permanece completo y recuperable mediante `caseExperience.activeVersion`.
+- **V2.63**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; en el capítulo 05 las quince cards públicas usan el titular dominante para nombrar la solución instalada y la línea secundaria para explicar un beneficio verificable. La película cinética, los filtros y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
 
 ## Cómo abrirla
 

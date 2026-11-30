@@ -1631,7 +1631,7 @@
       const logos = item.logos?.length
         ? item.logos
         : item.logo
-          ? [{ src: item.logo, label: item.client, className: '' }]
+          ? [{ src: item.logo, label: item.client, className: item.logoClass || '' }]
           : [];
       if (!logos.length) return `<span class="achievement-card__monogram">${escapeHtml(item.client.slice(0, 2).toUpperCase())}</span>`;
       return `<span class="achievement-card__logos${logos.length > 1 ? ' is-multiple' : ''}">

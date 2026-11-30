@@ -2261,7 +2261,13 @@ body.is-scene-changing .scene-sweep span {
   align-items: center;
   gap: 0.45rem;
   width: min(7rem, 34%);
-  height: clamp(1.2rem, 2.45vh, 1.8rem);
+  height: clamp(1.45rem, 3vh, 2.05rem);
+}
+
+.achievement-card__logos.is-multiple {
+  gap: 0.55rem;
+  width: min(8.5rem, 42%);
+  height: clamp(1.65rem, 3.5vh, 2.3rem);
 }
 
 .achievement-card__logos img {
@@ -2273,6 +2279,29 @@ body.is-scene-changing .scene-sweep span {
   object-position: left center;
   filter: grayscale(1) brightness(0) invert(1);
   opacity: 0.86;
+}
+
+.achievement-card__logos img.is-color {
+  filter: none;
+  opacity: 1;
+}
+
+.achievement-card__logos img.is-joe {
+  border-radius: 18%;
+  box-shadow: 0 0 0 1px rgba(255, 202, 222, 0.42);
+}
+
+.achievement-card__logos img.is-xpress {
+  height: auto;
+  max-height: 112%;
+}
+
+.achievement-card__logos img.is-kankuun {
+  width: auto;
+  height: 112%;
+  max-height: none;
+  border-radius: 50%;
+  filter: none;
 }
 
 .achievement-card__logos.is-multiple img {

@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.63**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; en el capítulo 05 las quince cards públicas usan el titular dominante para nombrar la solución instalada y la línea secundaria para explicar un beneficio verificable. La película cinética, los filtros y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
+- **V2.64**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; en el capítulo 05 normaliza la caja visible de los logos de clientes, sustituye Joe & The Juice y Colegio Nuevo Kankuun por los originales suministrados y recorta únicamente el lienzo transparente de Xpress Brands para recuperar una escala comparable. La película cinética, los filtros y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
 
 ## Cómo abrirla
 
@@ -42,6 +42,8 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 - `assets/astronaut-haircut.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 02; se integra en el campo izquierdo, se funde hacia la cuadrícula y corre sin audio solo mientras la escena está visible.
 - `assets/wizard-kinetic-sculpture.mp4` — video 1920×1080, 8 s y 2.9 MB suministrado por Wizard para “Somos Wizard”; presenta una escultura cinética abstracta como atmósfera de fondo, con overlay editorial, loop silencioso y pausa fuera de escena. SHA-256: `1d55b0cb5a913345e0e13958626643a4b485ef2aa9899bb0493ee7fd75a1462f`.
 - `assets/cases/kinetic-machine-background.mp4` — video 1920×1080, 8 s y 3.5 MB suministrado por Wizard para el capítulo 05; ocupa el slide completo detrás del muro de logros, conserva un velo óptico de lectura, corre en loop silencioso sólo mientras la escena está visible y se detiene en el primer cuadro bajo movimiento reducido. SHA-256: `9a46040f19c0c4840e688629bcfbe5dfc8980daef203a45686057d825620dcbe`.
+- `assets/cases/joe-and-the-juice-logo.png` y `assets/cases/colegio-nuevo-kankuun-logo.png` — originales suministrados directamente por Wizard para los casos Grupo Dinar y Colegio Nuevo Kankuun; se muestran a color porque su identidad depende de fondo, forma y paleta propios.
+- `assets/cases/xpress-brands-tight.png` — derivado web del logo aprobado de Xpress Brands. Sólo elimina el aire transparente del lienzo original; no modifica proporción, trazo, color ni composición del logo.
 - `assets/wizard-cables.mp4` — recurso histórico del capítulo 03; permanece en el paquete para reversión, pero ya no se carga en la secuencia publicada.
 - `assets/applications-business-ads.mp4` — recurso histórico de la V2 inicial; permanece en el paquete pero ya no se carga en la secuencia actual.
 - `assets/robot-microchip-cereal.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 04; ocupa el canvas completo detrás de la cadena operativa y corre en loop silencioso sólo mientras la escena está visible.
@@ -51,7 +53,7 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 - `assets/team-pixel-icons.svg` — sprite local de doce símbolos 8-bit para las especialidades del equipo; hereda el color del sistema y no necesita una librería de iconos.
 - `assets/outro/wizard-future-robot.mp4` — video 1920×1080 suministrado por Wizard y reutilizado del cierre aprobado de Digital Stories; ocupa el epílogo a sangre, corre silenciado sólo mientras la escena está visible y se detiene bajo movimiento reducido.
 
-El PSD `Logo_Wizard - copia.psd` se conserva como fuente maestra externa y no se sirve en el navegador. Los archivos utilizados mantienen proporciones, colores y composición originales; no se redibujaron, recortaron ni recolorearon.
+El PSD `Logo_Wizard - copia.psd` se conserva como fuente maestra externa y no se sirve en el navegador. Los archivos utilizados mantienen proporciones, colores y composición originales; no se redibujaron ni recolorearon. Xpress Brands usa un derivado recortado sólo al borde útil de su transparencia para evitar que el lienzo vacío reduzca la marca dentro de la card.
 
 ## Portada cinematográfica
 
@@ -190,3 +192,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 - `caseAchievements` centraliza cliente, categoría, valor, unidad, descripciones, logo, evidencia, tipo, validación, visibilidad, featured y orden.
 - La vista pública exige `visible: true` y `validationState: "verified"`. Las cifras `490`, `≈600` y `≈30` permanecen en borrador oculto hasta contar con evidencia corroborada.
 - “Todos” muestra seis señales en `3 × 2`; cada filtro revela tres logros verificados. En móvil, filtros y cards usan navegación horizontal contenida.
+
+## V2.64 · Logos de cliente con escala óptica común
+
+- Xpress Brands deja de usar un lienzo `1000 × 666` con gran margen interno y carga un derivado `580 × 230` ajustado al área útil; el logo se vuelve legible sin deformarse ni invadir el nombre del cliente.
+- Joe & The Juice y Colegio Nuevo Kankuun usan los originales suministrados y conservan color. Sus fondos y contornos ya no pasan por el filtro monocromático que los convertía en bloques blancos o reducía su identidad.
+- La caja de logos crece de forma contenida para todas las marcas y mantiene proporción, alineación, separación y responsive. Grupo Dinar reserva un ancho mayor para sus dos marcas; los logos individuales conservan el mismo eje visual.

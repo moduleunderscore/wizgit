@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.66**: revisión actual. PS Promocionales usa un derivado web transparente creado directamente a partir del máster oficial suministrado: conserva símbolo, wordmark, firma “by promosupplyer”, proporción y color. El tratamiento se centraliza en el caso y en su expediente de Adquisición; no pasa por el filtro monocromático del resto del sistema y mantiene escala óptica propia en escritorio y móvil.
+- **V2.67**: revisión actual. Las cards de casos usan una jerarquía editorial centrada: solución, beneficio, contexto y componentes forman una sola lectura continua. “Todos” conserva el recap `3 × 2`, pero amplía y centra su copy secundario; los filtros mantienen tres expedientes con visor dominante y contexto completo, sin cortes en móvil.
 
 ## Cómo abrirla
 

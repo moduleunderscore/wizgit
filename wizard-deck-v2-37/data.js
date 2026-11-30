@@ -401,7 +401,11 @@ window.WIZARD_DATA = Object.freeze({
       src: "assets/products/connect.mp4",
       pendingFile: "connect.mp4",
     },
-    { productId: "vault", label: "VAULT", src: "", pendingFile: "vault.mp4" },
+    {
+      productId: "vault",
+      label: "VAULT",
+      src: "assets/products/vault.mp4",
+    },
     {
       productId: "coach",
       label: "COACH",

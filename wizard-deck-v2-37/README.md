@@ -28,7 +28,7 @@ También puede abrirse `index.html` directamente, pero un servidor estático rep
 
 La lista `products` de `data.js` alimenta el catálogo del capítulo 05. Incluye once productos agrupados como Entrada —Pulse, Sprint, Core y Agent—, Operación —Squad, Vault, Arkana, Clone U y Coach— y Fidelización —Nexus y Connect—. Nexus conserva un tratamiento negro dentro del cierre del proceso; Connect mantiene el acento morado de Fidelización. Arkana usa un monograma temporal porque todavía no se proporcionó un icono oficial. No dupliques esas descripciones en otro archivo.
 
-La lista `productVideos` declara una ranura para cada una de las once máquinas. Ya no existe una videoteca independiente: al elegir una máquina, su ficha se convierte en un hero con nombre, descripción y el video correspondiente como evidencia principal. Diez productos tienen MP4 real en `assets/products/`; Vault mantiene honestamente «Video en preparación». Cuando llegue ese archivo, basta completar su `src`; el video correrá silenciado, en loop, con `playsinline`, `preload="metadata"`, pausa fuera de escena y fallback bajo movimiento reducido.
+La lista `productVideos` declara una ranura para cada una de las once máquinas. Ya no existe una videoteca independiente: al elegir una máquina, su ficha se convierte en un hero con nombre, descripción y el video correspondiente como evidencia principal. Los once productos tienen MP4 real en `assets/products/`; cada video corre silenciado, en loop, con `playsinline`, `preload="metadata"`, pausa fuera de escena y fallback bajo movimiento reducido.
 
 Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el demo externo `https://themagicorb.netlify.app/` en otra pestaña con `noopener noreferrer`; el MP4 del producto sigue siendo el elemento visual principal y el vínculo también funciona con teclado.
 
@@ -46,6 +46,7 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 - `assets/robot-microchip-cereal.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 04; ocupa el canvas completo detrás de la cadena operativa y corre en loop silencioso sólo mientras la escena está visible.
 - `assets/products/arkana-product-demo.mp4` — video 1914×914 y 134.90 s suministrado por Wizard para Arkana; optimizado a H.264 High / 30 fps, sin pista de audio y con `faststart` para reproducción web.
 - `assets/products/agent-orb.mp4` — video 1914×914 y 110.70 s suministrado por Wizard para Agent / The Orb; optimizado a H.264 High / 30 fps, sin pista de audio y con `faststart` para reproducción web.
+- `assets/products/vault.mp4` — video suministrado directamente por Wizard para Vault; ocupa el mismo stage responsive de los demás productos y corre silenciado sólo mientras la máquina está activa. SHA-256: `f01dacf358b42a4ec97bf0498fe0a3eebd051a96406014a3579758182177de41`.
 - `assets/team-pixel-icons.svg` — sprite local de doce símbolos 8-bit para las especialidades del equipo; hereda el color del sistema y no necesita una librería de iconos.
 - `assets/outro/wizard-future-robot.mp4` — video 1920×1080 suministrado por Wizard y reutilizado del cierre aprobado de Digital Stories; ocupa el epílogo a sangre, corre silenciado sólo mientras la escena está visible y se detiene bajo movimiento reducido.
 
@@ -75,7 +76,7 @@ Su lenguaje visual se tradujo a sistemas nativos HTML/CSS: reactor de señales, 
 - Los recursos gráficos de revolución, industrias, capacidades, proceso, fuga, topología y cierre son composiciones conceptuales en HTML/CSS.
 - La cadena del capítulo 04 muestra momentos y acciones posibles como explicación editorial. No representa una automatización ya configurada.
 - No hay IA, scraping, mailing, CRM, ERP, envío de correo ni WhatsApp operando detrás de la presentación.
-- Diez máquinas muestran video real. Vault queda `[PENDIENTE]` y su hero declara ese estado sin simular una demo ni un reproductor.
+- Las once máquinas muestran video real suministrado por Wizard; ninguna ranura del catálogo conserva un placeholder simulado.
 
 ## Controles
 
@@ -175,3 +176,9 @@ El sitio se entrega como publicación estática versionada. La V1 permanece recu
 
 - Se retira la fila “Voz / Imagen / Datos / Operación” del capítulo 01.
 - Titular, contexto, pregunta y video permanecen intactos; la columna editorial termina directamente en la pregunta principal.
+
+## V2.59 · Vault con video real
+
+- Vault sustituye su estado “Video en preparación” por el MP4 aprobado suministrado por Wizard.
+- El video conserva el stage responsive de los otros diez productos: encuadre completo, reproducción silenciosa en loop, pausa fuera de escena y fallback bajo movimiento reducido.
+- El catálogo audiovisual queda completo: once máquinas, once videos reales y ningún placeholder de producto.

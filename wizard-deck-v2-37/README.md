@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.64**: revisión actual. Conserva el tracker `00–07`, el orden y las demás secciones; en el capítulo 05 normaliza la caja visible de los logos de clientes, sustituye Joe & The Juice y Colegio Nuevo Kankuun por los originales suministrados y recorta únicamente el lienzo transparente de Xpress Brands para recuperar una escala comparable. La película cinética, los filtros y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
+- **V2.65**: revisión actual. El capítulo 05 trabaja a dos velocidades: “Todos” conserva el recap rápido de seis soluciones y cada filtro abre tres expedientes con contexto ampliado y un visor preparado para foto o video. El visor resuelve medios desde el caso enlazado por `evidenceReference`; mientras no exista material aprobado muestra un estado `[PENDIENTE]` explícito. La película cinética, los quince registros verificables y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
 
 ## Cómo abrirla
 

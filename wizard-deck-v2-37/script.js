@@ -1611,6 +1611,7 @@
     const filtersRoot = $('[data-achievement-filters]', root || document);
     const grid = $('[data-achievement-grid]', root || document);
     const count = $('[data-achievement-count]', root || document);
+    const modeLabel = $('[data-achievement-mode-label]', root || document);
     const filters = DATA.caseAchievementFilters || [];
     const allowedStates = new Set(DATA.caseExperience?.publicValidationStates || ['verified']);
     const achievements = (DATA.caseAchievements || [])
@@ -1625,6 +1626,10 @@
       retention: '#8c78ff',
       creativity: '#ff62d4',
     };
+    const casesById = new Map((DATA.cases || []).map((item) => [item.id, item]));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const chapter = root.closest('.chapter--cases');
+    let chapterVisible = true;
     let activeFilter = 'all';
 
     const logoMarkup = (item) => {
@@ -1639,16 +1644,127 @@
       </span>`;
     };
 
+    const resolveCase = (item) => {
+      const reference = item.evidenceReference || '';
+      if (!reference.startsWith('cases:')) return null;
+      return casesById.get(reference.slice('cases:'.length)) || null;
+    };
+
+    const mediaMarkup = (item) => {
+      const caseRecord = resolveCase(item);
+      const media = item.media || caseRecord?.media;
+      const evidenceReference = item.evidenceReference || '';
+      if (media?.type === 'image' && media.src) {
+        return `
+          <figure
+            class="achievement-card__media is-ready"
+            data-achievement-media-frame
+            data-media-state="ready"
+            data-evidence-reference="${escapeHtml(evidenceReference)}"
+            style="--achievement-media-position: ${escapeHtml(media.objectPosition || '50% 50%')}"
+          >
+            <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.alt || `Evidencia visual de ${item.client}`)}" loading="eager" decoding="async">
+            <figcaption><span>EVIDENCIA VISUAL</span><strong>${escapeHtml(item.client)}</strong></figcaption>
+          </figure>
+        `;
+      }
+      if (media?.type === 'video' && media.src) {
+        return `
+          <figure
+            class="achievement-card__media is-ready"
+            data-achievement-media-frame
+            data-media-state="ready"
+            data-evidence-reference="${escapeHtml(evidenceReference)}"
+            style="--achievement-media-position: ${escapeHtml(media.objectPosition || '50% 50%')}"
+          >
+            <video
+              src="${escapeHtml(media.src)}"
+              ${media.poster ? `poster="${escapeHtml(media.poster)}"` : ''}
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              data-achievement-media
+              aria-label="${escapeHtml(media.alt || `Evidencia audiovisual de ${item.client}`)}"
+            ></video>
+            <figcaption><span>RECORRIDO / VIDEO</span><strong>${escapeHtml(item.client)}</strong></figcaption>
+          </figure>
+        `;
+      }
+      return `
+        <figure
+          class="achievement-card__media is-pending"
+          data-achievement-media-frame
+          data-media-state="pending"
+          data-evidence-reference="${escapeHtml(evidenceReference)}"
+          aria-label="Evidencia visual de ${escapeHtml(item.client)} pendiente de material aprobado"
+        >
+          <div class="achievement-card__media-placeholder">
+            ${logoMarkup(item)}
+            <span>VISOR 16:9 PREPARADO</span>
+            <strong>[PENDIENTE] FOTO O VIDEO</strong>
+          </div>
+          <figcaption><span>EVIDENCIA VISUAL</span><strong>${escapeHtml(item.client)}</strong></figcaption>
+        </figure>
+      `;
+    };
+
+    const syncAchievementMedia = () => {
+      $$('[data-achievement-media]', grid).forEach((video) => {
+        const shouldPlay = chapterVisible && !document.hidden && !reducedMotion.matches;
+        video.controls = reducedMotion.matches;
+        if (shouldPlay) {
+          video.play().catch(() => {
+            video.controls = true;
+          });
+        } else {
+          video.pause();
+          if (reducedMotion.matches) video.currentTime = 0;
+        }
+      });
+    };
+
     const renderCards = () => {
       const selected = activeFilter === 'all'
         ? achievements.filter((item) => item.featured).slice(0, 6)
         : achievements.filter((item) => item.category === activeFilter);
+      const isRecap = activeFilter === 'all';
 
       grid.classList.remove('is-ready');
       grid.dataset.density = selected.length > 3 ? 'double' : 'single';
       grid.dataset.category = activeFilter;
+      grid.dataset.view = isRecap ? 'recap' : 'detail';
       grid.innerHTML = selected.map((item, index) => {
         const accent = accents[item.category] || '#39ff14';
+        if (!isRecap) {
+          return `
+            <article
+              class="achievement-card achievement-card--detail"
+              data-achievement-id="${escapeHtml(item.id)}"
+              data-achievement-category="${escapeHtml(item.category)}"
+              tabindex="0"
+              aria-label="${escapeHtml(`${item.client}: ${item.mainValue}. ${item.expandedDescription}`)}"
+              style="--achievement-accent: ${accent}; --achievement-delay: ${index * 42}ms"
+            >
+              <header class="achievement-card__head">
+                <span>${twoDigits(index + 1)}</span>
+                <strong>${escapeHtml(item.categoryLabel)}</strong>
+              </header>
+              ${mediaMarkup(item)}
+              <div class="achievement-card__detail-copy">
+                <div class="achievement-card__value">
+                  <strong>${escapeHtml(item.mainValue)}</strong>
+                  <span>${escapeHtml(item.unit)}</span>
+                </div>
+                <p>${escapeHtml(item.expandedDescription)}</p>
+              </div>
+              <footer class="achievement-card__detail-footer">
+                <span>SISTEMA VERIFICADO</span>
+                <strong>${escapeHtml(item.client)}</strong>
+              </footer>
+            </article>
+          `;
+        }
         return `
           <article
             class="achievement-card"
@@ -1675,9 +1791,17 @@
         `;
       }).join('');
 
-      if (count) count.textContent = `${twoDigits(selected.length)} LOGROS EN VISTA`;
+      if (count) count.textContent = isRecap
+        ? `${twoDigits(selected.length)} CASOS · RECAP RÁPIDO`
+        : `${twoDigits(selected.length)} EXPEDIENTES · ${filters.find((filter) => filter.id === activeFilter)?.label.toUpperCase() || ''}`;
+      if (modeLabel) modeLabel.textContent = isRecap
+        ? 'SOLUCIÓN → BENEFICIO → CLIENTE'
+        : 'CONTEXTO → EVIDENCIA → CAPACIDAD INSTALADA';
       grid.scrollTo({ left: 0, behavior: 'auto' });
-      requestAnimationFrame(() => grid.classList.add('is-ready'));
+      requestAnimationFrame(() => {
+        grid.classList.add('is-ready');
+        syncAchievementMedia();
+      });
     };
 
     const activateFilter = (filterId, moveFocus = false) => {
@@ -1724,6 +1848,16 @@
             : (currentIndex - 1 + filterButtons.length) % filterButtons.length;
       activateFilter(filterButtons[nextIndex].dataset.achievementFilter, true);
     });
+
+    if ('IntersectionObserver' in window && chapter) {
+      const observer = new IntersectionObserver(([entry]) => {
+        chapterVisible = entry.isIntersecting && entry.intersectionRatio > 0.16;
+        syncAchievementMedia();
+      }, { threshold: [0, 0.16, 0.5] });
+      observer.observe(chapter);
+    }
+    document.addEventListener('visibilitychange', syncAchievementMedia);
+    reducedMotion.addEventListener?.('change', syncAchievementMedia);
 
     activateFilter('all');
   }

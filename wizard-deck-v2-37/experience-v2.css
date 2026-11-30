@@ -2835,6 +2835,13 @@ body.is-scene-changing .scene-sweep span {
   }
 }
 
+/* V2.68 · Case-study title and quieter dossier footer.
+ * The chapter names itself directly and the repeated verification label is
+ * removed. Client identity remains as the single footer anchor. */
+.achievement-card__detail-footer {
+  justify-content: flex-end;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .achievement-filter::after,
   .achievement-card,

@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.67**: revisión actual. Las cards de casos usan una jerarquía editorial centrada: solución, beneficio, contexto y componentes forman una sola lectura continua. “Todos” conserva el recap `3 × 2`, pero amplía y centra su copy secundario; los filtros mantienen tres expedientes con visor dominante y contexto completo, sin cortes en móvil.
+- **V2.68**: revisión actual. El capítulo se presenta directamente como “Casos de éxito” y los expedientes eliminan el rótulo repetido “Sistema verificado”. El footer conserva únicamente la identidad del cliente; recap, filtros, visor, contexto y componentes permanecen intactos.
 
 ## Cómo abrirla
 

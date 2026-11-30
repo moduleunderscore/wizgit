@@ -1771,7 +1771,6 @@
                 </div>
               </div>
               <footer class="achievement-card__detail-footer">
-                <span>SISTEMA VERIFICADO</span>
                 <strong>${escapeHtml(item.client)}</strong>
               </footer>
             </article>

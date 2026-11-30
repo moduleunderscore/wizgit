@@ -16436,3 +16436,42 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.66 · PS Promocionales official lockup.
+ * The supplied master contains a color symbol and white wordmark. Keep its
+ * native palette, use the tightened transparent derivative, and give the
+ * unusually wide construction a deliberate optical scale in every case view. */
+.achievement-card__logos img.is-ps {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  filter: none;
+  opacity: 1;
+}
+
+.achievement-card__media-placeholder .achievement-card__logos img.is-ps {
+  width: auto;
+  max-width: min(100%, 12rem);
+  height: auto;
+  max-height: 100%;
+}
+
+.case-viewer__logo.is-ps,
+.case-system__logo.is-ps,
+.case-evidence__logo.is-ps {
+  width: auto;
+  max-width: 98%;
+  height: auto;
+  max-height: 84%;
+  filter: none;
+}
+
+@media (max-width: 820px) {
+  .achievement-card__media-placeholder .achievement-card__logos img.is-ps,
+  .case-viewer__logo.is-ps,
+  .case-system__logo.is-ps,
+  .case-evidence__logo.is-ps {
+    max-width: 96%;
+  }
+}
+

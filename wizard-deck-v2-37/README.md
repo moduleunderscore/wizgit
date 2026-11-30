@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.65**: revisión actual. El capítulo 05 trabaja a dos velocidades: “Todos” conserva el recap rápido de seis soluciones y cada filtro abre tres expedientes con contexto ampliado, tres componentes verificados del caso y un visor preparado para foto o video. El visor resuelve medios desde el caso enlazado por `evidenceReference`; mientras no exista material aprobado muestra un estado `[PENDIENTE]` explícito. La película cinética, los quince registros verificables y el componente anterior recuperable mediante `caseExperience.activeVersion` permanecen intactos.
+- **V2.66**: revisión actual. PS Promocionales usa un derivado web transparente creado directamente a partir del máster oficial suministrado: conserva símbolo, wordmark, firma “by promosupplyer”, proporción y color. El tratamiento se centraliza en el caso y en su expediente de Adquisición; no pasa por el filtro monocromático del resto del sistema y mantiene escala óptica propia en escritorio y móvil.
 
 ## Cómo abrirla
 
@@ -44,6 +44,7 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 - `assets/cases/kinetic-machine-background.mp4` — video 1920×1080, 8 s y 3.5 MB suministrado por Wizard para el capítulo 05; ocupa el slide completo detrás del muro de logros, conserva un velo óptico de lectura, corre en loop silencioso sólo mientras la escena está visible y se detiene en el primer cuadro bajo movimiento reducido. SHA-256: `9a46040f19c0c4840e688629bcfbe5dfc8980daef203a45686057d825620dcbe`.
 - `assets/cases/joe-and-the-juice-logo.png` y `assets/cases/colegio-nuevo-kankuun-logo.png` — originales suministrados directamente por Wizard para los casos Grupo Dinar y Colegio Nuevo Kankuun; se muestran a color porque su identidad depende de fondo, forma y paleta propios.
 - `assets/cases/xpress-brands-tight.png` — derivado web del logo aprobado de Xpress Brands. Sólo elimina el aire transparente del lienzo original; no modifica proporción, trazo, color ni composición del logo.
+- `assets/cases/ps-promocionales-official.png` — derivado web del máster oficial suministrado de PS Promocionales. Sólo recorta el lienzo transparente y reduce la resolución a `1600 × 483`; conserva símbolo, wordmark, firma, proporción y color. SHA-256: `b09abc559d368d8420dc3c7abe0bad762e8e39248ea4d941894969cfcc5ecacf`.
 - `assets/wizard-cables.mp4` — recurso histórico del capítulo 03; permanece en el paquete para reversión, pero ya no se carga en la secuencia publicada.
 - `assets/applications-business-ads.mp4` — recurso histórico de la V2 inicial; permanece en el paquete pero ya no se carga en la secuencia actual.
 - `assets/robot-microchip-cereal.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 04; ocupa el canvas completo detrás de la cadena operativa y corre en loop silencioso sólo mientras la escena está visible.

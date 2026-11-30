@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.69**: revisión actual. Las quince cards públicas incorporan un solo dato verificable de alcance —sitios, marcas, roles, frentes o momentos conectados— como numeralia de capacidad instalada. Las cifras de resultado pendientes permanecen bloqueadas y fuera de publicación.
+- **V2.70**: revisión actual. Conversión → Sitios administrables / Grupo Dinar incorpora el recorrido real de Catch México como evidencia audiovisual. El MP4 se optimizó para web, reproduce sin audio y usa `contain` para conservar la interfaz completa dentro del visor 16:9.
 
 ## Cómo abrirla
 

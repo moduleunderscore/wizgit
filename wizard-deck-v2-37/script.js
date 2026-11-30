@@ -1676,7 +1676,7 @@
             data-achievement-media-frame
             data-media-state="ready"
             data-evidence-reference="${escapeHtml(evidenceReference)}"
-            style="--achievement-media-position: ${escapeHtml(media.objectPosition || '50% 50%')}"
+            style="--achievement-media-position: ${escapeHtml(media.objectPosition || '50% 50%')}; --achievement-media-fit: ${escapeHtml(media.fit || 'cover')}"
           >
             <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.alt || `Evidencia visual de ${item.client}`)}" loading="eager" decoding="async">
             <figcaption><span>EVIDENCIA VISUAL</span><strong>${escapeHtml(item.client)}</strong></figcaption>
@@ -1690,7 +1690,7 @@
             data-achievement-media-frame
             data-media-state="ready"
             data-evidence-reference="${escapeHtml(evidenceReference)}"
-            style="--achievement-media-position: ${escapeHtml(media.objectPosition || '50% 50%')}"
+            style="--achievement-media-position: ${escapeHtml(media.objectPosition || '50% 50%')}; --achievement-media-fit: ${escapeHtml(media.fit || 'cover')}"
           >
             <video
               src="${escapeHtml(media.src)}"

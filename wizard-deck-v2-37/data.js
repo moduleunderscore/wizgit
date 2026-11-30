@@ -433,7 +433,7 @@ window.WIZARD_DATA = Object.freeze({
     },
   ],
   // Optional visual proof contract for each case:
-  // media: { type: "image" | "video", src, alt, poster?, objectPosition? }
+  // media: { type: "image" | "video", src, alt, poster?, objectPosition?, fit? }
   // Until an approved asset is supplied, the viewer renders verified identity only.
   cases: [
     {
@@ -721,6 +721,14 @@ window.WIZARD_DATA = Object.freeze({
         { src: "assets/cases/joe-and-the-juice-logo.png", label: "Joe & The Juice", className: "is-square is-color is-joe" },
       ],
       evidenceReference: "cases:grupo-dinar",
+      media: {
+        type: "video",
+        src: "assets/cases/catch-site-tour.mp4",
+        poster: "assets/cases/catch-site-tour-poster.jpg",
+        alt: "Recorrido del sitio administrable de Catch México",
+        objectPosition: "50% 50%",
+        fit: "contain",
+      },
       achievementType: "verified-deliverable",
       validationState: "verified",
       visible: true,

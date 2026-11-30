@@ -1875,14 +1875,14 @@ body.is-scene-changing .scene-sweep span {
   z-index: 0;
   object-fit: cover;
   object-position: 50% 50%;
-  filter: saturate(0.72) contrast(1.08) brightness(0.82);
+  filter: saturate(0.8) contrast(1.06) brightness(0.98);
 }
 
 .chapter--cases > .achievement-scene__veil {
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 30%, rgba(5, 10, 8, 0.12), rgba(4, 8, 7, 0.48) 54%, rgba(2, 5, 4, 0.72) 100%),
-    linear-gradient(90deg, rgba(3, 7, 6, 0.68) 0%, rgba(3, 7, 6, 0.31) 48%, rgba(3, 7, 6, 0.58) 100%);
+    radial-gradient(circle at 72% 30%, rgba(5, 10, 8, 0.04), rgba(4, 8, 7, 0.24) 54%, rgba(2, 5, 4, 0.5) 100%),
+    linear-gradient(90deg, rgba(3, 7, 6, 0.42) 0%, rgba(3, 7, 6, 0.1) 48%, rgba(3, 7, 6, 0.32) 100%);
 }
 
 .chapter--cases > :is(.case-stage, .achievement-stage) {
@@ -1922,7 +1922,7 @@ body.is-scene-changing .scene-sweep span {
   overflow: hidden;
   border: 1px solid rgba(57, 255, 20, 0.44);
   background:
-    linear-gradient(135deg, rgba(4, 8, 7, 0.58), rgba(4, 8, 7, 0.39) 52%, rgba(4, 8, 7, 0.56));
+    linear-gradient(135deg, rgba(4, 8, 7, 0.34), rgba(4, 8, 7, 0.14) 52%, rgba(4, 8, 7, 0.3));
   box-shadow:
     inset 0 0 0 1px rgba(231, 233, 239, 0.025),
     14px 14px 0 rgba(57, 255, 20, 0.045);
@@ -2117,7 +2117,7 @@ body.is-scene-changing .scene-sweep span {
   border: 1px solid color-mix(in srgb, var(--achievement-accent) 36%, rgba(231, 233, 239, 0.12));
   background:
     linear-gradient(140deg, color-mix(in srgb, var(--achievement-accent) 8%, transparent), transparent 42%),
-    rgba(9, 14, 12, 0.84);
+    rgba(9, 14, 12, 0.66);
   box-shadow: inset 0 2px 0 color-mix(in srgb, var(--achievement-accent) 86%, transparent);
   color: var(--achievement-ink);
   opacity: 0;
@@ -2156,7 +2156,7 @@ body.is-scene-changing .scene-sweep span {
   border-color: color-mix(in srgb, var(--achievement-accent) 72%, rgba(255, 255, 255, 0.18));
   background:
     linear-gradient(140deg, color-mix(in srgb, var(--achievement-accent) 13%, transparent), transparent 48%),
-    rgba(11, 17, 14, 0.91);
+    rgba(11, 17, 14, 0.76);
 }
 
 .achievement-card:hover::after {

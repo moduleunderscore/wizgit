@@ -62,9 +62,9 @@
       href="assets/brand/wizard-favicon-180.png?v=20261017-favicon-01"
     />
     <link rel="stylesheet" href="styles.css?v=20261019-v2-01" />
-    <link rel="stylesheet" href="experience-v2.css?v=20261201-v2-72" />
-    <script src="data.js?v=20261201-v2-72" defer></script>
-    <script src="script.js?v=20261201-v2-72" defer></script>
+    <link rel="stylesheet" href="experience-v2.css?v=20261201-v2-73" />
+    <script src="data.js?v=20261201-v2-73" defer></script>
+    <script src="script.js?v=20261201-v2-73" defer></script>
   </head>
   <body class="is-cover">
     <a class="skip-link" href="#cover">Saltar a la presentación</a>
@@ -145,6 +145,18 @@
               decoding="async"
             />
           </div>
+          <button
+            class="cover-reel-trigger"
+            type="button"
+            data-cover-reel-open
+            aria-haspopup="dialog"
+            aria-controls="cover-reel-dialog"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
+              <path d="M5.35 3.7 12 8l-6.65 4.3Z" fill="currentColor"></path>
+            </svg>
+            <span>Ver reel</span>
+          </button>
         </div>
       </section>
 
@@ -878,6 +890,40 @@
         </div>
       </section>
     </main>
+
+    <dialog
+      class="cover-reel-dialog"
+      id="cover-reel-dialog"
+      data-cover-reel-dialog
+      aria-labelledby="cover-reel-title"
+    >
+      <div class="cover-reel-dialog__shell">
+        <header class="cover-reel-dialog__header">
+          <div>
+            <p>WIZARD / REEL 01</p>
+            <h2 id="cover-reel-title">Reel Wizard</h2>
+          </div>
+          <button type="button" data-cover-reel-close aria-label="Cerrar reel">
+            <span aria-hidden="true">×</span>
+            <span>Cerrar</span>
+          </button>
+        </header>
+        <div class="cover-reel-dialog__viewport">
+          <video
+            class="cover-reel-dialog__video"
+            src="assets/cover/wizard-reel-1027.m4v"
+            controls
+            playsinline
+            preload="metadata"
+            data-cover-reel-video
+            aria-label="Reel audiovisual de Wizard"
+          ></video>
+        </div>
+        <p class="cover-reel-dialog__status" data-cover-reel-status aria-live="polite">
+          Sonido activado · usa los controles del reproductor
+        </p>
+      </div>
+    </dialog>
 
     <noscript>
       <p class="no-script">

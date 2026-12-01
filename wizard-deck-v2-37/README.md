@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.72**: revisión actual. El capítulo 05 abandona el video atmosférico de fondo y usa una placa técnica oscura, estática y construida en CSS. Los recorridos reales de Catch, Hustle y Colegio Nuevo Kankuun siguen siendo el único movimiento de la sección, sin competir con la lectura de los casos.
+- **V2.73**: revisión actual. La portada incorpora un CTA compacto “Ver reel” que abre el video aprobado dentro del deck, con sonido, controles nativos y cierre por botón, fondo o `Escape`. El loop silencioso de portada se pausa mientras el reel está abierto y vuelve a su ciclo al cerrar.
 
 ## Cómo abrirla
 
@@ -36,6 +36,7 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 
 - `assets/wizard-logo.png` — firma horizontal web de `https://www.wizard-ai.mx/assets/wiz-logo-Xd9NoMb2.png`, verificada contra el máster suministrado `Logo_Wizard_final nvo.png` (10,000 × 3,503 px). Se conserva la versión web de 1,920 × 672 px para evitar decodificar un lienzo de 35 MP en cada vista.
 - `assets/cover/astronaut-robot-booth.mp4` — video 1920×1080, 9.96 s y 5.5 MB suministrado directamente por Wizard para la portada. Presenta al astronauta y al robot completos, corre en loop silencioso sólo mientras la portada está visible y conserva el primer cuadro bajo movimiento reducido.
+- `assets/cover/wizard-reel-1027.m4v` — reel de 56.67 s suministrado directamente por Wizard. La fuente HEVC / AAC se convirtió a H.264 / AAC `640×360` con fast-start para compatibilidad web. La pieza conserva su pista sonora y pesa aproximadamente 15 MB, lo que mantiene el paquete completo bajo los límites de archivo y despliegue de Sites. Sólo se reproduce con sonido después de que la persona activa “Ver reel”. SHA-256: `fa6af25c86a86152d3ebb321f9103a8ad7f376a73992981b3b741e9478c40566`.
 - `assets/brand/wizard-mascot-clouds.png` — copia byte a byte del original suministrado `Cerebro mago entre nubes brillantes.png` (1,254 × 1,254 px). Se usa como firma narrativa en “Somos Wizard”.
 - `assets/icons/*.svg` — diez iconos oficiales recuperados de `https://www.wizard-ai.mx/icons/`.
 - `assets/robot-cumbia.mp4` — video 1920×1080 y 8 s suministrado directamente por Wizard para el capítulo de la revolución de la IA; corre en loop silencioso, se pausa fuera de escena y respeta la preferencia de reducir movimiento.
@@ -84,7 +85,7 @@ Su lenguaje visual se tradujo a sistemas nativos HTML/CSS: reactor de señales, 
 
 ## Controles
 
-- Portada: muestra la película de astronauta + robot con firma Wizard y rieles técnicos; la cabecera completa está visible desde este momento y declara la portada como `00`. Con movimiento reducido, el video conserva su primer cuadro.
+- Portada: muestra la película de astronauta + robot con firma Wizard y rieles técnicos; la cabecera completa está visible desde este momento y declara la portada como `00`. “Ver reel” abre un reproductor nativo con audio sólo después del clic, pausa el loop de fondo y lo restablece al cerrar. Con movimiento reducido, el video de fondo conserva su primer cuadro y la apertura del reproductor no anima el panel.
 - Tracker segmentado 00–07, lectura compacta de posición y Anterior/Siguiente comparten la cabecera; la antigua hilera horizontal, los accesos directos y los controles flotantes fueron retirados.
 - Controles Anterior / Siguiente en cabecera: recorren ocho paradas semánticas —portada `00` + capítulos `01–07`—; cada clic muestra un capítulo completo y el total no cambia con el viewport. Los enlaces profundos se realinean después de construir el contenido dinámico.
 - Secuencia visual: portada oscura y siete capítulos compactos; cada parada conserva una función narrativa distinta.

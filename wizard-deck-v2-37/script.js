@@ -218,6 +218,7 @@
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let stageVisible = false;
+    let reelOpen = false;
 
     const pause = (state) => {
       video.pause();
@@ -232,6 +233,11 @@
       if (reducedMotion.matches) {
         if (video.readyState >= 1) video.currentTime = 0;
         pause('reduced');
+        return;
+      }
+
+      if (reelOpen) {
+        pause('reel-open');
         return;
       }
 
@@ -251,6 +257,10 @@
     video.addEventListener('loadedmetadata', sync);
     document.addEventListener('visibilitychange', sync);
     reducedMotion.addEventListener?.('change', sync);
+    window.addEventListener('wizard:cover-reel', (event) => {
+      reelOpen = Boolean(event.detail?.open);
+      sync();
+    });
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(([entry]) => {
@@ -265,6 +275,75 @@
 
     stage.dataset.videoState = 'loading';
     sync();
+  }
+
+  function initCoverReel() {
+    const dialog = $('[data-cover-reel-dialog]');
+    const openButton = $('[data-cover-reel-open]');
+    const closeButton = $('[data-cover-reel-close]', dialog || document);
+    const video = $('[data-cover-reel-video]', dialog || document);
+    const status = $('[data-cover-reel-status]', dialog || document);
+    if (!dialog || !openButton || !video || typeof dialog.showModal !== 'function') return;
+
+    let returnFocus = openButton;
+
+    const announce = (message, state) => {
+      if (status) status.textContent = message;
+      dialog.dataset.playbackState = state;
+    };
+
+    const dispatchState = (open) => {
+      window.dispatchEvent(new CustomEvent('wizard:cover-reel', {
+        detail: { open },
+      }));
+    };
+
+    const closeDialog = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    openButton.addEventListener('click', () => {
+      returnFocus = document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : openButton;
+
+      dialog.showModal();
+      video.muted = false;
+      video.defaultMuted = false;
+      video.volume = 1;
+      video.currentTime = 0;
+      dispatchState(true);
+      announce('Sonido activado · usa los controles del reproductor', 'opening');
+
+      const play = video.play();
+      if (play?.catch) {
+        play.catch(() => {
+          announce('Reel listo · presiona reproducir para escucharlo', 'ready');
+        });
+      }
+    });
+
+    closeButton?.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeDialog();
+    });
+    dialog.addEventListener('close', () => {
+      video.pause();
+      video.currentTime = 0;
+      announce('Sonido activado · usa los controles del reproductor', 'closed');
+      dispatchState(false);
+      returnFocus?.focus?.();
+    });
+    video.addEventListener('playing', () => announce('Reproduciendo con sonido', 'playing'));
+    video.addEventListener('pause', () => {
+      if (dialog.open && !video.ended) announce('Reel en pausa', 'paused');
+    });
+    video.addEventListener('ended', () => announce('Reel terminado · puedes volver a reproducirlo', 'ended'));
+    window.addEventListener('pagehide', () => video.pause(), { once: true });
   }
 
   function initReveal() {
@@ -2388,6 +2467,7 @@
 
   initTubesHero();
   initCoverVideo();
+  initCoverReel();
   initRevolutionVideo();
   initWizardVideo();
   initCapabilitiesVideo();

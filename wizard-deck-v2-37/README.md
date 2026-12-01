@@ -5,6 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
+- **V2.91**: la señal “Instalamos sistemas de IA…” deja el capítulo 01 y ocupa su lugar correcto en el hero de portada, centrada entre el logo y “Ver reel”. Desktop y mobile conservan libres la marca, el video y el control de reproducción.
 - **V2.90**: la vista Todos suma cinco iconos semánticos propios —prospección, decisión, flujo, recurrencia y creatividad— en el encabezado de sus cards. Cada señal hereda el color de su territorio, permanece accesoriamente oculta para lectores de pantalla y conserva el copy comercial completo. La hoja visual usa un nombre de versión propio para impedir que el CDN mezcle el HTML nuevo con CSS histórico.
 - **V2.89**: el cintillo de marcas elimina contador e instrucción redundantes. Conserva únicamente “CLIENTES / EXPERIENCIA APLICADA” y centra título y logos en un solo eje responsive.
 - **V2.88**: la pestaña Todos identifica sus cinco cards como Adquisición, Conversión, Operación, Fidelización y Creatividad. Sus highlights hablan desde beneficios comerciales concretos y capacidad instalada, sin publicar porcentajes pendientes de evidencia.

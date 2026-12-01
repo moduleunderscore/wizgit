@@ -1830,11 +1830,15 @@
             </article>
           `;
         }
+        const recapTone = ['acquire', 'operate', 'retain'].includes(item.recapTone)
+          ? item.recapTone
+          : 'acquire';
         return `
           <article
-            class="achievement-card achievement-card--recap"
+            class="achievement-card achievement-card--recap achievement-card--recap-${recapTone}"
             data-achievement-id="${escapeHtml(item.id)}"
             data-achievement-category="${escapeHtml(item.category)}"
+            data-recap-tone="${escapeHtml(recapTone)}"
             tabindex="0"
             aria-label="${escapeHtml(`${item.mainValue}. ${item.statusLabel}. ${item.kpis.map((kpi) => `${kpi.value} ${kpi.label}`).join('. ')}. Marcas: ${item.brandLabel}`)}"
             style="--achievement-accent: ${accent}; --achievement-delay: ${index * 42}ms"

@@ -17475,3 +17475,215 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.78 · The "Todos" recap inherits the process language from chapter 04.
+ * Three visual families turn six isolated summaries into one connected system:
+ * acquisition signal, operational mineral and retention depth. Category labels,
+ * reported KPIs and linked brands remain unchanged; only the visual hierarchy
+ * is synthesized from the preceding slide. */
+.achievement-card--recap {
+  --recap-accent: #39ff14;
+  --recap-surface: rgba(5, 18, 10, 0.94);
+  --recap-ink: #f5f7f3;
+  --recap-muted: rgba(231, 236, 232, 0.66);
+  --recap-line: rgba(231, 236, 232, 0.2);
+  --recap-tile: rgba(57, 255, 20, 0.055);
+  --recap-footer: rgba(2, 8, 5, 0.7);
+  --recap-footer-ink: rgba(231, 236, 232, 0.58);
+  --recap-badge-ink: #061009;
+  --achievement-accent: var(--recap-accent) !important;
+  border-color: color-mix(in srgb, var(--recap-accent) 62%, #1e2723);
+  border-top: 4px solid var(--recap-accent);
+  background: var(--recap-surface);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--recap-accent) 8%, transparent),
+    8px 8px 0 rgba(0, 0, 0, 0.18);
+  color: var(--recap-ink);
+}
+
+.achievement-card--recap-operate {
+  --recap-accent: #38c6f4;
+  --recap-surface: rgba(216, 223, 217, 0.94);
+  --recap-ink: #070b0d;
+  --recap-muted: rgba(7, 11, 13, 0.62);
+  --recap-line: rgba(7, 11, 13, 0.2);
+  --recap-tile: rgba(56, 198, 244, 0.14);
+  --recap-footer: rgba(4, 12, 15, 0.92);
+  --recap-footer-ink: rgba(235, 242, 239, 0.62);
+  --recap-badge-ink: #061014;
+}
+
+.achievement-card--recap-retain {
+  --recap-accent: #9185ff;
+  --recap-surface: rgba(14, 15, 32, 0.94);
+  --recap-ink: #f5f4ff;
+  --recap-muted: rgba(232, 230, 255, 0.66);
+  --recap-line: rgba(232, 230, 255, 0.2);
+  --recap-tile: rgba(145, 133, 255, 0.075);
+  --recap-footer: rgba(6, 6, 18, 0.72);
+  --recap-footer-ink: rgba(232, 230, 255, 0.58);
+  --recap-badge-ink: #0b0a19;
+}
+
+.achievement-card--recap::before {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--recap-accent) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--recap-accent) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(135deg, color-mix(in srgb, var(--recap-accent) 9%, transparent), transparent 48%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+  opacity: 0.58;
+  mask-image: linear-gradient(135deg, black 0%, rgba(0, 0, 0, 0.72) 44%, transparent 82%);
+}
+
+.achievement-card--recap::after {
+  inset: 0.46rem 0.46rem auto auto;
+  width: clamp(0.48rem, 0.62vw, 0.62rem);
+  height: auto;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: 1px solid color-mix(in srgb, var(--recap-ink) 82%, transparent);
+  background: var(--recap-accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--recap-surface) 94%, transparent),
+    0 0 14px color-mix(in srgb, var(--recap-accent) 54%, transparent);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.achievement-card--recap:hover {
+  border-color: var(--recap-accent);
+  background: var(--recap-surface);
+}
+
+.achievement-card--recap:hover::after {
+  width: clamp(0.48rem, 0.62vw, 0.62rem);
+  height: auto;
+  transform: rotate(135deg);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--recap-surface) 94%, transparent),
+    0 0 22px color-mix(in srgb, var(--recap-accent) 74%, transparent);
+}
+
+.achievement-card--recap .achievement-card__head {
+  padding-right: clamp(1rem, 1.45vw, 1.35rem);
+  border-bottom-color: var(--recap-line);
+  color: var(--recap-accent);
+}
+
+.achievement-card--recap .achievement-card__head strong {
+  color: var(--recap-muted);
+}
+
+.achievement-card--recap .achievement-card__recap-heading {
+  position: relative;
+  align-items: center;
+  padding-left: clamp(0.58rem, 0.78vw, 0.78rem);
+  border-bottom-color: var(--recap-line);
+}
+
+.achievement-card--recap .achievement-card__recap-heading::before {
+  position: absolute;
+  inset: 0.18rem auto 0.36rem 0;
+  width: 2px;
+  background: var(--recap-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--recap-accent) 52%, transparent);
+  content: "";
+}
+
+.achievement-card--recap .achievement-card__recap-heading > strong {
+  color: var(--recap-ink);
+  font-size: clamp(1.08rem, 1.52vw, 1.66rem);
+}
+
+.achievement-card--recap .achievement-card__recap-heading > span {
+  width: fit-content;
+  padding: 0.24rem 0.34rem;
+  background: var(--recap-accent);
+  color: var(--recap-badge-ink);
+  line-height: 1;
+}
+
+.achievement-card--recap .achievement-card__kpis {
+  align-content: center;
+}
+
+.achievement-card--recap .achievement-card__kpis li {
+  border-color: color-mix(in srgb, var(--recap-accent) 54%, var(--recap-line));
+  border-left: 3px solid var(--recap-accent);
+  background: var(--recap-tile);
+}
+
+.achievement-card--recap .achievement-card__kpis strong {
+  color: var(--recap-accent);
+}
+
+.achievement-card--recap .achievement-card__kpis span {
+  color: var(--recap-ink);
+}
+
+.achievement-card--recap .achievement-card__kpis small {
+  color: var(--recap-muted);
+}
+
+.achievement-card--recap .achievement-card__recap-brands {
+  margin: 0 calc(clamp(0.58rem, 0.78vw, 0.82rem) * -1) calc(clamp(0.58rem, 0.78vw, 0.82rem) * -1);
+  padding: clamp(0.38rem, 0.54vh, 0.5rem) clamp(0.58rem, 0.78vw, 0.82rem);
+  border-top-color: color-mix(in srgb, var(--recap-accent) 42%, transparent);
+  background: var(--recap-footer);
+}
+
+.achievement-card--recap .achievement-card__recap-brands > span:first-child {
+  color: var(--recap-footer-ink);
+}
+
+.achievement-card--recap .achievement-card__logos.is-recap img {
+  opacity: 0.94;
+}
+
+@media (max-width: 820px) {
+  .achievement-card--recap {
+    border-top-width: 3px;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  .achievement-card--recap .achievement-card__recap-heading {
+    padding-left: 0.62rem;
+  }
+
+  .achievement-card--recap .achievement-card__recap-heading > strong {
+    font-size: clamp(1.28rem, 6vw, 1.66rem);
+  }
+
+  .achievement-card--recap .achievement-card__recap-heading > span {
+    padding: 0.22rem 0.3rem;
+  }
+
+  .achievement-card--recap .achievement-card__recap-brands {
+    margin: 0 -0.82rem -0.82rem;
+    padding: 0.48rem 0.82rem;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 821px) {
+  .achievement-card--recap .achievement-card__recap-heading > strong {
+    font-size: clamp(0.96rem, 1.3vw, 1.3rem);
+  }
+
+  .achievement-card--recap .achievement-card__recap-heading > span {
+    padding: 0.18rem 0.26rem;
+  }
+
+  .achievement-card--recap .achievement-card__recap-brands {
+    margin: 0 -0.62rem -0.52rem;
+    padding: 0.28rem 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-card--recap::after {
+    transition: none;
+  }
+
+  .achievement-card--recap:hover::after {
+    transform: rotate(45deg);
+  }
+}
+

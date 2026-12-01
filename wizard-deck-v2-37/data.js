@@ -27,6 +27,7 @@ window.WIZARD_DATA = Object.freeze({
       id: "recap-managed-sites",
       category: "conversion",
       categoryLabel: "Conversión",
+      recapTone: "acquire",
       mainValue: "SITIOS ADMINISTRABLES",
       statusLabel: "Impacto reportado",
       logos: [
@@ -46,6 +47,7 @@ window.WIZARD_DATA = Object.freeze({
       id: "recap-prospecting-system",
       category: "acquisition",
       categoryLabel: "Adquisición",
+      recapTone: "acquire",
       mainValue: "SISTEMA DE PROSPECCIÓN",
       statusLabel: "Impacto reportado",
       logos: [
@@ -66,6 +68,7 @@ window.WIZARD_DATA = Object.freeze({
       id: "recap-multicontrol-platform",
       category: "operation",
       categoryLabel: "Operación",
+      recapTone: "operate",
       mainValue: "PLATAFORMA MULTICONTROL",
       statusLabel: "Impacto reportado",
       logos: [
@@ -83,6 +86,7 @@ window.WIZARD_DATA = Object.freeze({
       id: "recap-operational-memory",
       category: "retention",
       categoryLabel: "Fidelización",
+      recapTone: "operate",
       mainValue: "MEMORIA OPERATIVA",
       statusLabel: "Impacto reportado",
       logos: [
@@ -102,6 +106,7 @@ window.WIZARD_DATA = Object.freeze({
       id: "recap-ai-catalog",
       category: "creativity",
       categoryLabel: "Creatividad",
+      recapTone: "retain",
       mainValue: "CATÁLOGO CON IA",
       statusLabel: "Impacto reportado",
       logos: [
@@ -123,6 +128,7 @@ window.WIZARD_DATA = Object.freeze({
       id: "recap-app-site",
       category: "conversion",
       categoryLabel: "Conversión",
+      recapTone: "retain",
       mainValue: "APP + SITIO",
       statusLabel: "Impacto reportado",
       logos: [

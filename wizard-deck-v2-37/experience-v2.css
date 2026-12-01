@@ -1902,28 +1902,10 @@ body.is-scene-changing .scene-sweep span {
   color: var(--achievement-ink);
 }
 
-.achievement-stage::before,
-.achievement-stage::after {
-  position: absolute;
-  z-index: 5;
-  width: 3.2rem;
-  height: 3.2rem;
-  pointer-events: none;
-  content: "";
-}
-
-.achievement-stage::before {
-  inset: -1px auto auto -1px;
-  border-top: 3px solid var(--achievement-green);
-  border-left: 3px solid var(--achievement-green);
-}
-
-.achievement-stage::after {
-  inset: auto -1px -1px auto;
-  border-right: 3px solid var(--achievement-green);
-  border-bottom: 3px solid var(--achievement-green);
-}
-
+/* V2.76 · Chapter 05 inherits the shared registration-corner system.
+ * The former 3px L-shaped pseudo-elements competed with the deck-wide
+ * ::before corner frame and ::after entry scanner, so both decorative
+ * pseudo-elements now have one owner across every content chapter. */
 .achievement-stage__intro {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 0.72fr);
@@ -2591,12 +2573,6 @@ body.is-scene-changing .scene-sweep span {
     height: calc(100% - 1rem);
     padding: 1rem 0.8rem 0.72rem;
     box-shadow: 7px 7px 0 rgba(57, 255, 20, 0.045);
-  }
-
-  .achievement-stage::before,
-  .achievement-stage::after {
-    width: 2rem;
-    height: 2rem;
   }
 
   .achievement-stage__intro {

@@ -1618,17 +1618,100 @@
     const chapter = $('.chapter--cases');
     const original = $('[data-case-original]', chapter || document);
     const achievements = $('[data-case-achievements]', chapter || document);
-    if (!chapter || !original || !achievements) return;
+    const territories = $('[data-case-territories]', chapter || document);
+    if (!chapter || !original || !achievements || !territories) return;
 
-    const requestedVersion = DATA.caseExperience?.activeVersion;
-    const activeVersion = requestedVersion === 'original' ? 'original' : 'achievements';
+    const recoveryVersion = new URLSearchParams(window.location.search).get('cases');
+    const requestedVersion = ['original', 'achievements', 'territories'].includes(recoveryVersion)
+      ? recoveryVersion
+      : DATA.caseExperience?.activeVersion;
+    const activeVersion = ['original', 'achievements', 'territories'].includes(requestedVersion)
+      ? requestedVersion
+      : 'territories';
     const showAchievements = activeVersion === 'achievements';
+    const showOriginal = activeVersion === 'original';
+    const showTerritories = activeVersion === 'territories';
 
-    original.hidden = showAchievements;
+    original.hidden = !showOriginal;
     achievements.hidden = !showAchievements;
-    original.setAttribute('aria-hidden', String(showAchievements));
+    territories.hidden = !showTerritories;
+    original.setAttribute('aria-hidden', String(!showOriginal));
     achievements.setAttribute('aria-hidden', String(!showAchievements));
+    territories.setAttribute('aria-hidden', String(!showTerritories));
     chapter.dataset.caseExperience = activeVersion;
+  }
+
+  function initValueTerritories() {
+    const root = $('[data-case-territories]');
+    const map = $('[data-value-territory-map]', root || document);
+    const territories = (DATA.caseValueTerritories || [])
+      .filter((item) => item.visible)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    if (!root || !map || !territories.length) return;
+
+    const publicMetrics = (item) => (item.metrics || [])
+      .filter((metric) => metric.validationStatus === 'verified');
+    const brandMarkup = (item) => (item.brands || []).map((brand) => `
+      <li title="${escapeHtml(brand.name)}">
+        <img
+          src="${escapeHtml(brand.src)}"
+          alt="${escapeHtml(brand.name)}"
+          class="${escapeHtml(brand.className || '')}"
+          loading="eager"
+          decoding="async"
+        >
+      </li>
+    `).join('');
+
+    map.innerHTML = territories.map((item, index) => {
+      const metrics = publicMetrics(item);
+      const familyLabel = item.category === 'growth' ? 'CRECIMIENTO' : 'CAPACIDAD';
+      return `
+        <article
+          class="value-territory value-territory--${escapeHtml(item.id)}"
+          data-value-territory="${escapeHtml(item.id)}"
+          data-value-family="${escapeHtml(item.category)}"
+          style="--territory-color: ${escapeHtml(item.color)}; --territory-delay: ${index * 70}ms"
+          aria-labelledby="value-territory-title-${escapeHtml(item.id)}"
+        >
+          <header class="value-territory__head">
+            <span>${twoDigits(index + 1)}</span>
+            <i></i>
+            <strong>${familyLabel}</strong>
+          </header>
+          <div class="value-territory__promise">
+            <h3 id="value-territory-title-${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+          </div>
+          <ul class="value-territory__highlights" aria-label="Impacto que Wizard habilita">
+            ${(item.highlights || []).slice(0, 4).map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join('')}
+          </ul>
+          ${metrics.length ? `
+            <ul class="value-territory__metrics" aria-label="Resultados verificados">
+              ${metrics.map((metric) => `<li><strong>${escapeHtml(metric.value)}</strong><span>${escapeHtml(metric.label)}</span></li>`).join('')}
+            </ul>
+          ` : ''}
+          <footer class="value-territory__brands">
+            <span>EXPERIENCIA APLICADA EN</span>
+            <ul aria-label="Marcas vinculadas: ${(item.brands || []).map((brand) => escapeHtml(brand.name)).join(', ')}">
+              ${brandMarkup(item)}
+            </ul>
+          </footer>
+        </article>
+      `;
+    }).join('');
+
+    const activate = () => root.classList.add('is-ready');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        activate();
+        observer.disconnect();
+      }, { threshold: 0.28 });
+      observer.observe(root);
+    } else {
+      activate();
+    }
   }
 
   function initCaseAchievements() {
@@ -2502,6 +2585,7 @@
   initCaseExperience();
   initCases();
   initCaseAchievements();
+  initValueTerritories();
   initContact();
   initDiscoveryBrief();
   initFounderBio();

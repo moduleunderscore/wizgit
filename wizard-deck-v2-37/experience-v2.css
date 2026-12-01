@@ -15703,6 +15703,77 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   animation: editorial-scan 900ms 80ms var(--editorial-ease) both;
 }
 
+/* V2.79 · Product evidence uses the source geometry.
+ * The previous runway stretched every media cell to the remaining panel
+ * height and then contained the video inside it. That created artificial
+ * bands above and below every 16:9 demo (and larger ones around Arkana's
+ * wider master). The panel now receives the video's measured aspect ratio:
+ * the frame ends where the pixels end, without cropping UI or distorting it. */
+@media (min-width: 821px) {
+  .chapter--machines .machine-catalog__panel[data-product-stage="true"],
+  .chapter--machines[data-slide-tone="light"] .machine-catalog__panel[data-product-stage="true"] {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    align-self: stretch;
+  }
+
+  .chapter--machines .machine-catalog__panel[data-product-stage="true"] .machine-panel__media {
+    z-index: 0;
+    grid-area: 1 / 1;
+    width: var(--product-media-width, auto);
+    height: var(--product-media-height, 100%);
+    aspect-ratio: var(--product-video-aspect, 16 / 9);
+    align-self: center;
+    justify-self: end;
+  }
+
+  .chapter--machines .machine-catalog__panel[data-product-stage="true"] .machine-panel__copy {
+    z-index: 2;
+    grid-area: 1 / 1;
+    width: min(300px, 42%);
+    height: 100%;
+    align-self: stretch;
+    justify-self: start;
+    border-right: 1px solid color-mix(in srgb, var(--machine-accent) 58%, transparent);
+    background:
+      linear-gradient(90deg, #05090a 0%, #05090a 68%, rgba(5, 9, 10, 0.9) 82%, rgba(5, 9, 10, 0.48) 94%, transparent 100%);
+    box-shadow: none;
+  }
+}
+
+.chapter--machines .machine-catalog__panel[data-product-stage="true"] .machine-panel__media video {
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+@media (max-width: 820px) {
+  .chapter--machines .machine-catalog__panel[data-product-stage="true"],
+  .chapter--machines[data-slide-tone="light"] .machine-catalog__panel[data-product-stage="true"] {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-self: stretch;
+    align-content: start;
+  }
+
+  .chapter--machines .machine-catalog__panel[data-product-stage="true"] .machine-panel__media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--product-video-aspect, 16 / 9);
+    align-self: start;
+  }
+
+  .chapter--machines .machine-catalog__panel[data-product-stage="true"] .machine-panel__copy {
+    align-self: stretch;
+    background:
+      linear-gradient(150deg, color-mix(in srgb, var(--machine-accent) 8%, transparent), transparent 48%),
+      #05090a;
+  }
+}
+
 @keyframes editorial-scan {
   0% { opacity: 0; transform: translate3d(-110%, 0, 0) skewX(-9deg); }
   18% { opacity: 0.9; }

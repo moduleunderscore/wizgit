@@ -5,7 +5,8 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.78**: revisión actual. El recap “Todos” de casos de éxito adopta el sistema visual del slide 04: familias verde, cyan y morada, módulos de KPI con mayor contraste y una franja de evidencia para las marcas. Las cifras, categorías y expedientes detallados permanecen intactos.
+- **V2.79**: revisión actual. Los once videos de Productos usan su proporción real: el visor termina exactamente con la imagen, no introduce bandas arriba o abajo y no recorta ni deforma interfaces. En escritorio la ficha se integra al borde izquierdo mediante un gradiente; en mobile continúa inmediatamente debajo del video.
+- **V2.78**: el recap “Todos” de casos de éxito adopta el sistema visual del slide 04: familias verde, cyan y morada, módulos de KPI con mayor contraste y una franja de evidencia para las marcas. Las cifras, categorías y expedientes detallados permanecen intactos.
 - **V2.77**: el recorrido actual de Hustle se reasigna a Fidelización → Sistema de membresía; Conversión → APP + SITIO conserva su expediente y queda preparado para recibir la evidencia correcta. La nomenclatura visible de Hustle se normaliza como “APP + SITIO”.
 
 ## Cómo abrirla

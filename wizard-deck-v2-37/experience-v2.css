@@ -13030,6 +13030,35 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.93 · The installed-capacity note becomes Wizard's speech bubble.
+ * Its upper-right placement and lower-left tail connect the promise to the
+ * brand mark instead of reading as another footer panel. */
+.cover-system-note {
+  inset:
+    max(5.5rem, calc(50% - 12rem))
+    auto
+    auto
+    calc(50% + clamp(6rem, 10vw, 10rem));
+  width: min(23rem, calc(50vw - clamp(6rem, 10vw, 10rem) - 1rem));
+  transform: none;
+}
+
+.cover-system-note::after {
+  inset: auto auto -0.45rem 1.5rem;
+}
+
+@media (max-width: 820px) {
+  .cover-system-note {
+    inset: calc(50% - 10.25rem) 0.75rem auto auto;
+    width: min(15.75rem, calc(100% - 1.5rem));
+    transform: none;
+  }
+
+  .cover-system-note::after {
+    inset: auto auto -0.45rem 30%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cover-reel-trigger,
   .cover-reel-dialog[open] {
@@ -13039,6 +13068,34 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
 
   .cover-reel-trigger:is(:hover, :focus-visible) {
     transform: translateX(-50%);
+  }
+}
+
+/* V2.93 final cascade · Keep this declaration after the historical V2.91
+ * block: the promise belongs to the upper-right of the Wizard signature. */
+.chapter--cover .cover-system-note {
+  inset:
+    max(5.5rem, calc(50% - 12rem))
+    auto
+    auto
+    calc(50% + clamp(6rem, 10vw, 10rem));
+  width: min(23rem, calc(50vw - clamp(6rem, 10vw, 10rem) - 1rem));
+  transform: none;
+}
+
+.chapter--cover .cover-system-note::after {
+  inset: auto auto -0.45rem 1.5rem;
+}
+
+@media (max-width: 820px) {
+  .chapter--cover .cover-system-note {
+    inset: calc(50% - 10.25rem) 0.75rem auto auto;
+    width: min(15.75rem, calc(100% - 1.5rem));
+    transform: none;
+  }
+
+  .chapter--cover .cover-system-note::after {
+    inset: auto auto -0.45rem 30%;
   }
 }
 
@@ -19107,6 +19164,33 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
     min-height: 52px;
     padding: 0.72rem 1.08rem;
     font-size: 0.62rem;
+  }
+}
+
+/* V2.93 · Final hero placement after every historical cover override. */
+.chapter--cover .cover-system-note {
+  inset:
+    max(5.5rem, calc(50% - 12rem))
+    auto
+    auto
+    calc(50% + clamp(6rem, 10vw, 10rem));
+  width: min(23rem, calc(50vw - clamp(6rem, 10vw, 10rem) - 1rem));
+  transform: none;
+}
+
+.chapter--cover .cover-system-note::after {
+  inset: auto auto -0.45rem 1.5rem;
+}
+
+@media (max-width: 820px) {
+  .chapter--cover .cover-system-note {
+    inset: calc(50% - 10.25rem) 0.75rem auto auto;
+    width: min(15.75rem, calc(100% - 1.5rem));
+    transform: none;
+  }
+
+  .chapter--cover .cover-system-note::after {
+    inset: auto auto -0.45rem 30%;
   }
 }
 

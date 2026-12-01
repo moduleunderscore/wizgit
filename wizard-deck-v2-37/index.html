@@ -62,9 +62,9 @@
       href="assets/brand/wizard-favicon-180.png?v=20261017-favicon-01"
     />
     <link rel="stylesheet" href="styles.css?v=20261019-v2-01" />
-    <link rel="stylesheet" href="experience-v2.css?v=20261201-v2-83" />
-    <script src="data.js?v=20261201-v2-83" defer></script>
-    <script src="script.js?v=20261201-v2-83" defer></script>
+    <link rel="stylesheet" href="experience-v2.css?v=20261201-v2-84" />
+    <script src="data.js?v=20261201-v2-84" defer></script>
+    <script src="script.js?v=20261201-v2-84" defer></script>
   </head>
   <body class="is-cover">
     <a class="skip-link" href="#cover">Saltar a la presentación</a>
@@ -602,14 +602,29 @@
             </p>
           </header>
 
+          <div
+            class="achievement-filters value-territory-filters"
+            data-territory-filters
+            role="tablist"
+            aria-label="Explorar casos por categoría"
+          ></div>
+
           <div class="value-territory-map" data-value-territory-map aria-label="Cinco territorios de valor empresarial"></div>
 
+          <div
+            class="achievement-grid value-territory-detail-grid"
+            data-territory-achievement-grid
+            role="tabpanel"
+            aria-live="polite"
+            hidden
+          ></div>
+
           <footer class="value-territory-stage__footer">
-            <span>MÁS NEGOCIO.</span>
+            <span data-territory-achievement-count>05 TERRITORIOS · RECAP DE VALOR</span>
             <i></i>
             <span>MENOS FRICCIÓN.</span>
             <i></i>
-            <strong>MAYOR CAPACIDAD.</strong>
+            <strong data-territory-mode-label>FILTRA PARA VER CASOS Y VIDEOS</strong>
           </footer>
         </div>
       </section>

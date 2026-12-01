@@ -8,7 +8,8 @@ window.WIZARD_DATA = Object.freeze({
   assetRoot: "assets",
   caseExperience: {
     // Recovery switch: use "achievements" for V2.81 or "original" for the
-    // first complete case component. All three variants remain mounted.
+    // first complete case component. The active territories hub keeps the
+    // recap in “Todos” and reopens detailed dossiers through its filters.
     activeVersion: "territories",
     publicValidationStates: ["verified"],
   },

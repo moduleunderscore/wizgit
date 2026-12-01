@@ -1715,11 +1715,24 @@
   }
 
   function initCaseAchievements() {
-    const root = $('[data-case-achievements]');
-    const filtersRoot = $('[data-achievement-filters]', root || document);
-    const grid = $('[data-achievement-grid]', root || document);
-    const count = $('[data-achievement-count]', root || document);
-    const modeLabel = $('[data-achievement-mode-label]', root || document);
+    const chapter = $('.chapter--cases');
+    const territoryHub = chapter?.dataset.caseExperience === 'territories';
+    const root = territoryHub
+      ? $('[data-case-territories]', chapter || document)
+      : $('[data-case-achievements]', chapter || document);
+    const filtersRoot = territoryHub
+      ? $('[data-territory-filters]', root || document)
+      : $('[data-achievement-filters]', root || document);
+    const grid = territoryHub
+      ? $('[data-territory-achievement-grid]', root || document)
+      : $('[data-achievement-grid]', root || document);
+    const territoryMap = territoryHub ? $('[data-value-territory-map]', root || document) : null;
+    const count = territoryHub
+      ? $('[data-territory-achievement-count]', root || document)
+      : $('[data-achievement-count]', root || document);
+    const modeLabel = territoryHub
+      ? $('[data-territory-mode-label]', root || document)
+      : $('[data-achievement-mode-label]', root || document);
     const filters = DATA.caseAchievementFilters || [];
     const allowedStates = new Set(DATA.caseExperience?.publicValidationStates || ['verified']);
     const achievements = (DATA.caseAchievements || [])
@@ -1739,7 +1752,6 @@
     };
     const casesById = new Map((DATA.cases || []).map((item) => [item.id, item]));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const chapter = root.closest('.chapter--cases');
     let chapterVisible = true;
     let activeFilter = 'all';
 
@@ -1863,11 +1875,27 @@
     };
 
     const renderCards = () => {
+      if (territoryHub && activeFilter === 'all') {
+        $$('[data-achievement-media]', grid).forEach((video) => video.pause());
+        grid.classList.remove('is-ready');
+        grid.innerHTML = '';
+        grid.hidden = true;
+        territoryMap.hidden = false;
+        territoryMap.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        if (count) count.textContent = '05 TERRITORIOS · RECAP DE VALOR';
+        if (modeLabel) modeLabel.textContent = 'FILTRA PARA VER CASOS Y VIDEOS';
+        return;
+      }
+
       const selected = activeFilter === 'all'
         ? recapItems
         : achievements.filter((item) => item.category === activeFilter);
       const isRecap = activeFilter === 'all';
 
+      if (territoryHub) {
+        territoryMap.hidden = true;
+        grid.hidden = false;
+      }
       grid.classList.remove('is-ready');
       grid.dataset.density = selected.length > 3 ? 'double' : 'single';
       grid.dataset.category = activeFilter;
@@ -1967,6 +1995,7 @@
         button.tabIndex = isActive ? 0 : -1;
       });
       filtersRoot.dataset.activeFilter = activeFilter;
+      root.dataset.activeCaseFilter = activeFilter;
       renderCards();
       if (moveFocus) buttons.find((button) => button.dataset.achievementFilter === activeFilter)?.focus();
     };
@@ -2013,7 +2042,8 @@
     document.addEventListener('visibilitychange', syncAchievementMedia);
     reducedMotion.addEventListener?.('change', syncAchievementMedia);
 
-    activateFilter('all');
+    const requestedFilter = new URLSearchParams(window.location.search).get('caseFilter');
+    activateFilter(filters.some((filter) => filter.id === requestedFilter) ? requestedFilter : 'all');
   }
 
   function initCases() {

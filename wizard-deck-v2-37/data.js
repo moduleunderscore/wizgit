@@ -28,6 +28,7 @@ window.WIZARD_DATA = Object.freeze({
   caseValueTerritories: [
     {
       id: "acquisition",
+      iconId: "acquisition",
       category: "growth",
       stageLabel: "ADQUISICIÓN",
       title: "CONSIGUE MÁS CLIENTES.",
@@ -70,6 +71,7 @@ window.WIZARD_DATA = Object.freeze({
     },
     {
       id: "conversion",
+      iconId: "conversion",
       category: "growth",
       stageLabel: "CONVERSIÓN",
       title: "CONVIERTE MÁS INTERÉS EN NEGOCIO.",
@@ -99,6 +101,7 @@ window.WIZARD_DATA = Object.freeze({
     },
     {
       id: "operation",
+      iconId: "operation",
       category: "enablement",
       stageLabel: "OPERACIÓN",
       title: "RECUPERA TIEMPO. GANA CONTROL.",
@@ -126,6 +129,7 @@ window.WIZARD_DATA = Object.freeze({
     },
     {
       id: "retention",
+      iconId: "retention",
       category: "growth",
       stageLabel: "FIDELIZACIÓN",
       title: "MANTÉN VIVA CADA RELACIÓN.",
@@ -151,6 +155,7 @@ window.WIZARD_DATA = Object.freeze({
     },
     {
       id: "creativity",
+      iconId: "creativity",
       category: "enablement",
       stageLabel: "CREATIVIDAD",
       title: "PRODUCE MÁS. MULTIPLICA TUS POSIBILIDADES.",

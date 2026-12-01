@@ -18032,16 +18032,36 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
 
 .value-territory__head {
   display: grid;
-  grid-template-columns: auto minmax(0.8rem, 1fr) auto;
+  grid-template-columns: auto auto minmax(0.8rem, 1fr) auto;
   align-items: center;
   gap: 0.45rem;
-  min-height: 0.9rem;
+  min-height: 1.5rem;
   padding-right: 0.9rem;
   color: var(--territory-color);
   font-family: var(--mono);
   font-size: clamp(0.52rem, 0.62vw, 0.66rem);
   letter-spacing: 0.12em;
   line-height: 1;
+}
+
+.value-territory__icon {
+  display: grid;
+  width: clamp(1.32rem, 1.55vw, 1.58rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--territory-color) 44%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--territory-color) 13%, transparent), transparent 58%),
+    rgba(2, 7, 5, 0.54);
+  color: var(--territory-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.018);
+}
+
+.value-territory__icon svg {
+  display: block;
+  width: 70%;
+  height: 70%;
+  overflow: visible;
 }
 
 .value-territory__head i {
@@ -18249,6 +18269,15 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
     padding: 0.52rem 0.6rem;
   }
 
+  .value-territory__head {
+    gap: 0.3rem;
+    min-height: 0.9rem;
+  }
+
+  .value-territory__icon {
+    width: 0.9rem;
+  }
+
   .value-territory__promise {
     padding-bottom: 0.24rem;
   }
@@ -18369,6 +18398,16 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
     gap: 0.4rem;
     min-height: 15.4rem;
     padding: 0.66rem 0.7rem;
+  }
+
+  .value-territory__head {
+    grid-template-columns: auto auto minmax(0.8rem, 1fr) auto;
+    gap: 0.38rem;
+    min-height: 1.4rem;
+  }
+
+  .value-territory__icon {
+    width: 1.38rem;
   }
 
   .value-territory__promise h3 {

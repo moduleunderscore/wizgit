@@ -1689,8 +1689,13 @@
         >
           <header class="value-territory__head">
             <span>${twoDigits(index + 1)}</span>
+            <span class="value-territory__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <use href="assets/value-territory-icons.svg#${escapeHtml(item.iconId || item.id)}"></use>
+              </svg>
+            </span>
             <i></i>
-            <strong>${familyLabel}</strong>
+            <strong>${escapeHtml(familyLabel)}</strong>
           </header>
           <div class="value-territory__promise">
             <h3 id="value-territory-title-${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>

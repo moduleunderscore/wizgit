@@ -5,6 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
+- **V2.96**: El globo del hero reduce su fondo oscuro de `0.84` a `0.68` y su blur de `7px` a `4px`, dejando ver mejor el video sin cambiar copy, posición, contorno o legibilidad.
 - **V2.95**: El cintillo de clientes del capítulo 05 deja de apilar etiqueta y marcas. `CLIENTES / EXPERIENCIA APLICADA` funciona como folio fijo a la izquierda y las once marcas continúan a la derecha; mobile conserva desplazamiento horizontal sin recortes.
 - **V2.94**: Casos de éxito incorpora dos nuevas evidencias reales sin cruzar categorías: el recorrido de PS Promocionales vive en `01 / Adquisición → Sistema de captación` y Hustle Web en `02 / Conversión → APP + SITIO`. Ambos usan derivados MP4 web, poster propio, `contain` y carga contextual.
 - **V2.93**: la promesa de capacidad instalada se convierte en globo de diálogo de Wizard: ocupa el cuadrante superior derecho del logo y la punta inferior izquierda lo conecta visualmente con la marca. En móvil mantiene esa relación sin cubrir el wordmark.

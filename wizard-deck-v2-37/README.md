@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.76**: revisión actual. El capítulo 05 elimina su antigua esquina verde gruesa y hereda las mismas cuatro marcas de registro que el resto de los capítulos; el marco y el escáner de entrada vuelven a tener un único dueño visual. Conserva sin cambios el resumen ejecutivo V2.75, sus seis soluciones y sus KPIs de impacto reportado.
+- **V2.77**: revisión actual. El recorrido actual de Hustle se reasigna a Fidelización → Sistema de membresía; Conversión → APP + SITIO conserva su expediente y queda preparado para recibir la evidencia correcta. La nomenclatura visible de Hustle se normaliza como “APP + SITIO”.
 
 ## Cómo abrirla
 

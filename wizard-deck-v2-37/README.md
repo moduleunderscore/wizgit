@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.70**: revisión actual. Conversión → Sitios administrables / Grupo Dinar incorpora el recorrido real de Catch México como evidencia audiovisual. El MP4 se optimizó para web, reproduce sin audio y usa `contain` para conservar la interfaz completa dentro del visor 16:9.
+- **V2.71**: revisión actual. Conversión incorpora recorridos reales de Catch, Hustle y Colegio Nuevo Kankuun. Los tres videos se optimizaron para web, reproducen sin audio y usan `contain`. Todos los expedientes liberan la altura 16:9 rígida para proteger títulos, contexto y componentes en pantallas cortas.
 
 ## Cómo abrirla
 

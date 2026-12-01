@@ -4,7 +4,7 @@ Entregables web públicos de Wizard AI.
 
 ## Contenido
 
-- [`wizard-deck-v2-37/`](wizard-deck-v2-37/) — credenciales interactivas Wizard, versión `v2-94`: PS Promocionales incorpora su recorrido en Sistema de captación, Hustle Web en APP + SITIO y la promesa del hero funciona como globo de Wizard.
+- [`wizard-deck-v2-37/`](wizard-deck-v2-37/) — credenciales interactivas Wizard, versión `v2-95`: el cintillo del capítulo 05 coloca la señal editorial a la izquierda y las once marcas a la derecha, sin recortes en desktop o mobile.
 
-Sitio publicado: <https://wizard-credenciales-emilio.robust-hare-3246.chatgpt.site/?v=v2-94-final-134-d#cover>
+Sitio publicado: <https://wizard-credenciales-emilio.robust-hare-3246.chatgpt.site/?v=v2-95-final-135-a#cover>
 

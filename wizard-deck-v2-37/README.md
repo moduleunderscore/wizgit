@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.74**: revisión actual. Las tres cards del capítulo 04 comparten exactamente la misma altura en escritorio y móvil; el contenido conserva su ritmo natural alineado arriba, sin volver a abrir el hueco artificial entre promesa y beneficios.
+- **V2.75**: revisión actual. La pestaña “Todos” de Casos de éxito funciona como un resumen ejecutivo de seis soluciones: KPIs de impacto reportado, marcas vinculadas y una retícula común que protege la lectura en escritorio y móvil. Las cifras fueron proporcionadas por dirección; fuente, periodo, baseline y método de medición permanecen `[PENDIENTE]` de validación.
 
 ## Cómo abrirla
 

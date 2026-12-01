@@ -1640,7 +1640,10 @@
     const achievements = (DATA.caseAchievements || [])
       .filter((item) => item.visible && allowedStates.has(item.validationState))
       .sort((a, b) => (a.order || 0) - (b.order || 0));
-    if (!root || !filtersRoot || !grid || !filters.length || !achievements.length) return;
+    const recapItems = (DATA.caseAchievementRecap || [])
+      .filter((item) => Array.isArray(item.kpis) && item.kpis.length)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    if (!root || !filtersRoot || !grid || !filters.length || !achievements.length || !recapItems.length) return;
 
     const accents = {
       acquisition: '#39ff14',
@@ -1662,10 +1665,22 @@
           ? [{ src: item.logo, label: item.client, className: item.logoClass || '' }]
           : [];
       if (!logos.length) return `<span class="achievement-card__monogram">${escapeHtml(item.client.slice(0, 2).toUpperCase())}</span>`;
-      return `<span class="achievement-card__logos${logos.length > 1 ? ' is-multiple' : ''}">
+      return `<span class="achievement-card__logos${logos.length > 1 ? ' is-multiple' : ''}${item.kpis ? ' is-recap' : ''}">
         ${logos.map((logo) => `<img src="${escapeHtml(logo.src)}" alt="" class="${escapeHtml(logo.className || '')}" loading="eager" decoding="async">`).join('')}
       </span>`;
     };
+
+    const recapKpisMarkup = (item) => `
+      <ul class="achievement-card__kpis" aria-label="Indicadores de impacto reportados para ${escapeHtml(item.mainValue)}">
+        ${item.kpis.map((kpi) => `
+          <li>
+            <strong>${escapeHtml(kpi.value)}</strong>
+            <span>${escapeHtml(kpi.label)}</span>
+            ${kpi.detail ? `<small>${escapeHtml(kpi.detail)}</small>` : ''}
+          </li>
+        `).join('')}
+      </ul>
+    `;
 
     const proofMarkup = (item) => {
       const point = (item.proofPoints || [])[0];
@@ -1764,7 +1779,7 @@
 
     const renderCards = () => {
       const selected = activeFilter === 'all'
-        ? achievements.filter((item) => item.featured).slice(0, 6)
+        ? recapItems
         : achievements.filter((item) => item.category === activeFilter);
       const isRecap = activeFilter === 'all';
 
@@ -1817,36 +1832,35 @@
         }
         return `
           <article
-            class="achievement-card"
+            class="achievement-card achievement-card--recap"
             data-achievement-id="${escapeHtml(item.id)}"
             data-achievement-category="${escapeHtml(item.category)}"
             tabindex="0"
-            aria-label="${escapeHtml(`${item.client}: ${item.mainValue}. ${item.shortDescription}`)}"
+            aria-label="${escapeHtml(`${item.mainValue}. ${item.statusLabel}. ${item.kpis.map((kpi) => `${kpi.value} ${kpi.label}`).join('. ')}. Marcas: ${item.brandLabel}`)}"
             style="--achievement-accent: ${accent}; --achievement-delay: ${index * 42}ms"
           >
             <header class="achievement-card__head">
               <span>${twoDigits(index + 1)}</span>
               <strong>${escapeHtml(item.categoryLabel)}</strong>
             </header>
-            <div class="achievement-card__value">
+            <div class="achievement-card__recap-heading">
               <strong>${escapeHtml(item.mainValue)}</strong>
-              <span>${escapeHtml(item.unit)}</span>
-              ${proofMarkup(item)}
+              <span>${escapeHtml(item.statusLabel)}</span>
             </div>
-            <p>${escapeHtml(item.shortDescription)}</p>
-            <footer class="achievement-card__brand">
+            ${recapKpisMarkup(item)}
+            <footer class="achievement-card__recap-brands" aria-label="Marcas vinculadas: ${escapeHtml(item.brandLabel)}">
+              <span>Marcas vinculadas</span>
               ${logoMarkup(item)}
-              <span><small>EVIDENCIA /</small><strong>${escapeHtml(item.client)}</strong></span>
             </footer>
           </article>
         `;
       }).join('');
 
       if (count) count.textContent = isRecap
-        ? `${twoDigits(selected.length)} CASOS · RECAP RÁPIDO`
+        ? `${twoDigits(selected.length)} SOLUCIONES · RECAP DE VALOR`
         : `${twoDigits(selected.length)} EXPEDIENTES · ${filters.find((filter) => filter.id === activeFilter)?.label.toUpperCase() || ''}`;
       if (modeLabel) modeLabel.textContent = isRecap
-        ? 'SOLUCIÓN → BENEFICIO → CLIENTE'
+        ? 'SOLUCIÓN → IMPACTO REPORTADO → MARCAS'
         : 'CONTEXTO → EVIDENCIA → CAPACIDAD INSTALADA';
       grid.scrollTo({ left: 0, behavior: 'auto' });
       requestAnimationFrame(() => {

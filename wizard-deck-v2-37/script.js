@@ -1570,7 +1570,7 @@
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             aria-hidden="true"
             tabindex="-1"
           >
@@ -1757,7 +1757,7 @@
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="none"
               data-achievement-media
               aria-label="${escapeHtml(media.alt || `Evidencia audiovisual de ${item.client}`)}"
             ></video>
@@ -2060,7 +2060,7 @@
         : null;
       const mediaKind = media?.type === 'video' ? 'VIDEO' : media?.type === 'image' ? 'IMAGEN' : 'IDENTIDAD';
       const mediaMarkup = media?.type === 'video'
-        ? `<video class="case-viewer__media" data-case-media="video" src="${escapeHtml(media.src)}" ${media.poster ? `poster="${escapeHtml(media.poster)}"` : ''} muted loop playsinline preload="metadata" aria-label="${escapeHtml(media.alt || `Video del trabajo realizado para ${item.client}`)}"></video>`
+        ? `<video class="case-viewer__media" data-case-media="video" src="${escapeHtml(media.src)}" ${media.poster ? `poster="${escapeHtml(media.poster)}"` : ''} muted loop playsinline preload="none" aria-label="${escapeHtml(media.alt || `Video del trabajo realizado para ${item.client}`)}"></video>`
         : media?.type === 'image'
           ? `<img class="case-viewer__media" data-case-media="image" src="${escapeHtml(media.src)}" alt="${escapeHtml(media.alt || `Trabajo realizado para ${item.client}`)}" loading="eager" decoding="async">`
           : `<div class="case-viewer__fallback" data-case-media-fallback>

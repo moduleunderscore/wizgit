@@ -17758,3 +17758,92 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   }
 }
 
+/* V2.80 · Client-ready fit pass.
+ * The presentation is frequently shown on short 16:9 laptop windows. At that
+ * height the process cards were inheriting the spacious desktop rhythm and
+ * their fourth benefit row escaped below the technical frame. This narrow
+ * height override preserves all eight benefits and their readable two-column
+ * structure, while returning the recovered space to the cards themselves.
+ * Product names also receive a protected line box so display glyphs cannot be
+ * clipped by the active-panel transition. */
+.chapter--machines .machine-catalog__panel[data-product-stage="true"] .machine-panel__copy h3 {
+  min-height: 1.08em;
+  padding-block: 0.06em;
+  overflow: visible;
+  line-height: 0.96;
+}
+
+@media (min-width: 821px) and (max-height: 650px) {
+  .chapter--map > .process-chain-stage {
+    gap: 0.45rem;
+    padding: 1.1rem;
+  }
+
+  .chapter--map .process-chain__intro {
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    padding-bottom: 0.5rem;
+  }
+
+  .chapter--map .process-chain__intro h2 {
+    margin-top: 0.3rem;
+    font-size: clamp(2.3rem, 4vw, 2.7rem);
+    line-height: 0.86;
+  }
+
+  .chapter--map .process-chain__intro .editorial-subtitle {
+    font-size: clamp(0.7rem, 0.95vw, 0.8rem);
+    line-height: 1.28;
+  }
+
+  .chapter--map .process-capability-strip {
+    gap: 0.34rem;
+  }
+
+  .chapter--map .process-capability-strip li {
+    min-height: 30px;
+    padding: 0.3rem 0.42rem;
+  }
+
+  .chapter--map .process-chain {
+    --process-gap: clamp(0.72rem, 1.35vw, 1rem);
+    --process-top-space: 1.45rem;
+    padding-top: var(--process-top-space);
+  }
+
+  .chapter--map .process-card {
+    padding: 0.64rem;
+  }
+
+  .chapter--map .process-card__head {
+    padding-bottom: 0.54rem;
+  }
+
+  .chapter--map .process-card h3 {
+    margin: 0.52rem 0 0.34rem;
+    font-size: clamp(1.35rem, 2.05vw, 1.5rem);
+    line-height: 0.88;
+  }
+
+  .chapter--map .process-card__promise {
+    margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    font-size: 0.59rem;
+    line-height: 1.24;
+  }
+
+  .chapter--map .process-card__steps {
+    column-gap: 0.42rem;
+    row-gap: 0.06rem;
+  }
+
+  .chapter--map .process-card__steps li {
+    padding: 0.22rem 0 0.22rem 0.62rem;
+    font-size: 0.6rem;
+    line-height: 1.14;
+  }
+
+  .chapter--map .process-card__steps li::before {
+    width: 4px;
+  }
+}
+

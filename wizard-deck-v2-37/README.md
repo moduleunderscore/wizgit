@@ -5,6 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
+- **V2.87**: WITH(IN) usa el logotipo blanco transparente suministrado por dirección en el cintillo, recap y expedientes. El activo anterior permanece local como respaldo y no se alteran relaciones, filtros o evidencia.
 - **V2.86**: el rail único de clientes gana altura óptica y cajas de logo reales; las once marcas se contienen por completo en desktop, pantalla corta y mobile. En pantallas horizontales bajas, los rótulos periféricos se ocultan para proteger la escala de las marcas sin tocar filtros, casos o videos.
 - **V2.85**: el capítulo 01 incorpora una señal compacta sobre la capacidad instalada; el 02 habla desde nueve sectores empresariales; el dossier de fundadores añade los LinkedIn suministrados por dirección; y Casos de éxito asigna un color a cada territorio y reúne once marcas en un solo cintillo inferior. Los filtros, expedientes y tres videos de evidencia permanecen intactos.
 - **V2.84**: el recap de cinco territorios vuelve a ser la vista `Todos` dentro de un sistema filtrable. Adquisición, Conversión, Operación, Fidelización y Creatividad abren tres expedientes con su visor 16:9 para foto o video; los recorridos ya aprobados se reproducen en su categoría y los visores pendientes siguen rotulados con honestidad. Las experiencias V2.81 y original permanecen recuperables.

@@ -976,7 +976,7 @@
     let activeStep = 4;
     let pulseTimer = 0;
 
-    // Visual reading order for the nine-cell field. The centre profession is
+    // Visual reading order for the nine-cell field. The centre sector is
     // stored last in the data set so the established outer layout stays stable.
     const pulseOrder = [0, 1, 2, 3, 8, 4, 5, 7, 6];
 
@@ -1644,6 +1644,7 @@
   function initValueTerritories() {
     const root = $('[data-case-territories]');
     const map = $('[data-value-territory-map]', root || document);
+    const clientRail = $('[data-value-client-rail]', root || document);
     const territories = (DATA.caseValueTerritories || [])
       .filter((item) => item.visible)
       .sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -1651,7 +1652,14 @@
 
     const publicMetrics = (item) => (item.metrics || [])
       .filter((metric) => metric.validationStatus === 'verified');
-    const brandMarkup = (item) => (item.brands || []).map((brand) => `
+    const uniqueBrands = [];
+    const seenBrandSources = new Set();
+    territories.flatMap((item) => item.brands || []).forEach((brand) => {
+      if (!brand?.src || seenBrandSources.has(brand.src)) return;
+      seenBrandSources.add(brand.src);
+      uniqueBrands.push(brand);
+    });
+    const brandMarkup = (brands) => brands.map((brand) => `
       <li title="${escapeHtml(brand.name)}">
         <img
           src="${escapeHtml(brand.src)}"
@@ -1662,6 +1670,11 @@
         >
       </li>
     `).join('');
+
+    if (clientRail) {
+      clientRail.innerHTML = brandMarkup(uniqueBrands);
+      clientRail.setAttribute('aria-label', `Clientes de Wizard: ${uniqueBrands.map((brand) => brand.name).join(', ')}`);
+    }
 
     map.innerHTML = territories.map((item, index) => {
       const metrics = publicMetrics(item);
@@ -1691,12 +1704,6 @@
               ${metrics.map((metric) => `<li><strong>${escapeHtml(metric.value)}</strong><span>${escapeHtml(metric.label)}</span></li>`).join('')}
             </ul>
           ` : ''}
-          <footer class="value-territory__brands">
-            <span>EXPERIENCIA APLICADA EN</span>
-            <ul aria-label="Marcas vinculadas: ${(item.brands || []).map((brand) => escapeHtml(brand.name)).join(', ')}">
-              ${brandMarkup(item)}
-            </ul>
-          </footer>
         </article>
       `;
     }).join('');
@@ -2006,6 +2013,7 @@
         role="tab"
         class="achievement-filter"
         data-achievement-filter="${escapeHtml(filter.id)}"
+        style="--filter-accent: ${escapeHtml(accents[filter.id] || '#39ff14')}"
         aria-selected="${index === 0}"
         tabindex="${index === 0 ? 0 : -1}"
       >

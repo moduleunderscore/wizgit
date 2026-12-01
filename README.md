@@ -4,7 +4,7 @@ Entregables web públicos de Wizard AI.
 
 ## Contenido
 
-- [`wizard-deck-v2-37/`](wizard-deck-v2-37/) — credenciales interactivas Wizard, versión `v2-80`, auditada para entrega a cliente.
+- [`wizard-deck-v2-37/`](wizard-deck-v2-37/) — credenciales interactivas Wizard, versión `v2-81`, con el visor estable del slide 06 restaurado y auditado.
 
-Sitio publicado: <https://wizard-credenciales-emilio.robust-hare-3246.chatgpt.site/?v=v2-80-final-120#cover>
+Sitio publicado: <https://wizard-credenciales-emilio.robust-hare-3246.chatgpt.site/?v=v2-81-final-121#cover>
 

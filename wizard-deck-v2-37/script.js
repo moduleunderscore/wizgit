@@ -1403,45 +1403,26 @@
     const syncPanelLayout = () => {
       const media = $('.machine-panel__media', panel);
       const video = $('video[data-machine-product-video]', panel);
-      if (!media) {
+      if (!media || !desktopMachineLayout.matches) {
         panel.style.removeProperty('--product-media-width');
-        panel.style.removeProperty('--product-media-height');
-        panel.style.removeProperty('--product-video-aspect');
-        panel.removeAttribute('data-video-aspect');
-        panel.dataset.layoutState = 'pending';
-        return;
-      }
-
-      const videoAspect = video?.videoWidth && video?.videoHeight
-        ? video.videoWidth / video.videoHeight
-        : 16 / 9;
-      panel.style.setProperty('--product-video-aspect', String(videoAspect));
-      panel.dataset.videoAspect = videoAspect.toFixed(4);
-
-      if (!desktopMachineLayout.matches) {
-        panel.style.removeProperty('--product-media-width');
-        panel.style.removeProperty('--product-media-height');
         panel.dataset.layoutState = 'stacked';
         return;
       }
 
       const panelWidth = panel.clientWidth;
-      const panelRect = panel.getBoundingClientRect();
-      const catalogRect = catalog.getBoundingClientRect();
-      const panelHeight = Math.max(
-        panel.clientHeight,
-        catalogRect.bottom - panelRect.top,
-      );
+      const panelHeight = panel.clientHeight;
       if (!panelWidth || !panelHeight) return;
 
+      const videoAspect = video?.videoWidth && video?.videoHeight
+        ? video.videoWidth / video.videoHeight
+        : 16 / 9;
+      const minimumCopyWidth = Math.min(300, panelWidth);
       const mediaWidth = Math.max(
         0,
-        Math.min(panelHeight * videoAspect, panelWidth),
+        Math.min(panelHeight * videoAspect, panelWidth - minimumCopyWidth),
       );
-      const mediaHeight = mediaWidth / videoAspect;
 
       panel.style.setProperty('--product-media-width', `${mediaWidth.toFixed(2)}px`);
-      panel.style.setProperty('--product-media-height', `${mediaHeight.toFixed(2)}px`);
       panel.dataset.layoutState = 'synced';
     };
 

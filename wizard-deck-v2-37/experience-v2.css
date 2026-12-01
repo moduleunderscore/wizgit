@@ -17212,3 +17212,29 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   z-index: 2;
 }
 
+/* V2.74 · One process, one shared card footprint.
+ * Every moment now occupies the same outer measure. Content keeps its natural
+ * top-aligned rhythm, so the shorter cards do not manufacture a gap between
+ * the commercial promise and the benefit list. */
+@media (min-width: 821px) {
+  .chapter--map .process-chain {
+    align-items: stretch;
+  }
+
+  .chapter--map .process-card {
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 820px) {
+  .chapter--map .process-chain {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    align-content: stretch;
+  }
+
+  .chapter--map .process-card {
+    align-self: stretch;
+    min-height: 0;
+  }
+}
+

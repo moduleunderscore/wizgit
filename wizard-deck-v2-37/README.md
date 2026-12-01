@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.73**: revisión actual. La portada incorpora un CTA compacto “Ver reel” que abre el video aprobado dentro del deck, con sonido, controles nativos y cierre por botón, fondo o `Escape`. El loop silencioso de portada se pausa mientras el reel está abierto y vuelve a su ciclo al cerrar.
+- **V2.74**: revisión actual. Las tres cards del capítulo 04 comparten exactamente la misma altura en escritorio y móvil; el contenido conserva su ritmo natural alineado arriba, sin volver a abrir el hueco artificial entre promesa y beneficios.
 
 ## Cómo abrirla
 

@@ -1858,33 +1858,6 @@ body.is-scene-changing .scene-sweep span {
   display: none !important;
 }
 
-/* V2.61 · Kinetic-machine film for chapter 05.
- * The supplied MP4 is a full-bleed atmospheric layer. Content remains native
- * HTML above a directional veil and the existing dark field remains the
- * fallback when video cannot load or motion is reduced. */
-.chapter--cases > .achievement-scene__media,
-.chapter--cases > .achievement-scene__veil {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.chapter--cases > .achievement-scene__media {
-  z-index: 0;
-  object-fit: cover;
-  object-position: 50% 50%;
-  filter: saturate(0.8) contrast(1.06) brightness(0.98);
-}
-
-.chapter--cases > .achievement-scene__veil {
-  z-index: 1;
-  background:
-    radial-gradient(circle at 72% 30%, rgba(5, 10, 8, 0.04), rgba(4, 8, 7, 0.24) 54%, rgba(2, 5, 4, 0.5) 100%),
-    linear-gradient(90deg, rgba(3, 7, 6, 0.42) 0%, rgba(3, 7, 6, 0.1) 48%, rgba(3, 7, 6, 0.32) 100%);
-}
-
 .chapter--cases > :is(.case-stage, .achievement-stage) {
   z-index: 2;
 }
@@ -16942,5 +16915,41 @@ body[data-active-chapter="07"] .quick-nav a[href="#chapter-07"] {
   .achievement-card--detail .achievement-card__proof > span {
     font-size: clamp(0.46rem, 0.5vw, 0.54rem);
   }
+}
+
+/* V2.72 · Static technical plate for chapter 05.
+ * The ambient film has left the active DOM. A dark graphite field, fine
+ * registration grid and restrained signal traces now support the evidence
+ * cards without introducing a second moving layer behind client work. */
+.chapter--cases,
+.chapter--cases[data-case-experience="achievements"] {
+  background:
+    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--case-accent, #39ff14) 7%, transparent), transparent 28%),
+    radial-gradient(circle at 18% 78%, rgba(56, 198, 244, 0.035), transparent 34%),
+    linear-gradient(142deg, #020504 0%, #080d0b 48%, #030605 100%);
+}
+
+.chapter--cases::before,
+.chapter--cases[data-case-experience="achievements"]::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(224, 235, 227, 0.034) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224, 235, 227, 0.034) 1px, transparent 1px),
+    linear-gradient(rgba(57, 255, 20, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.018) 1px, transparent 1px),
+    repeating-linear-gradient(116deg, transparent 0 92px, rgba(255, 255, 255, 0.018) 93px, transparent 94px 188px),
+    radial-gradient(circle, rgba(231, 238, 233, 0.095) 0 0.55px, transparent 0.8px);
+  background-position: center, center, center, center, center, 0 0;
+  background-size: 36px 36px, 36px 36px, 9px 9px, 9px 9px, auto, 7px 7px;
+  content: "";
+  opacity: 0.66;
+  pointer-events: none;
+}
+
+.chapter--cases > :is(.case-stage, .achievement-stage) {
+  position: relative;
+  z-index: 2;
 }
 

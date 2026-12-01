@@ -5,7 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
-- **V2.71**: revisión actual. Conversión incorpora recorridos reales de Catch, Hustle y Colegio Nuevo Kankuun. Los tres videos se optimizaron para web, reproducen sin audio y usan `contain`. Todos los expedientes liberan la altura 16:9 rígida para proteger títulos, contexto y componentes en pantallas cortas.
+- **V2.72**: revisión actual. El capítulo 05 abandona el video atmosférico de fondo y usa una placa técnica oscura, estática y construida en CSS. Los recorridos reales de Catch, Hustle y Colegio Nuevo Kankuun siguen siendo el único movimiento de la sección, sin competir con la lectura de los casos.
 
 ## Cómo abrirla
 
@@ -41,7 +41,7 @@ Agent añade una ficha-enlace con una esfera mágica construida en CSS. Abre el 
 - `assets/robot-cumbia.mp4` — video 1920×1080 y 8 s suministrado directamente por Wizard para el capítulo de la revolución de la IA; corre en loop silencioso, se pausa fuera de escena y respeta la preferencia de reducir movimiento.
 - `assets/astronaut-haircut.mp4` — video 1920×1080 suministrado por Wizard para el capítulo 02; se integra en el campo izquierdo, se funde hacia la cuadrícula y corre sin audio solo mientras la escena está visible.
 - `assets/wizard-kinetic-sculpture.mp4` — video 1920×1080, 8 s y 2.9 MB suministrado por Wizard para “Somos Wizard”; presenta una escultura cinética abstracta como atmósfera de fondo, con overlay editorial, loop silencioso y pausa fuera de escena. SHA-256: `1d55b0cb5a913345e0e13958626643a4b485ef2aa9899bb0493ee7fd75a1462f`.
-- `assets/cases/kinetic-machine-background.mp4` — video 1920×1080, 8 s y 3.5 MB suministrado por Wizard para el capítulo 05; ocupa el slide completo detrás del muro de logros, conserva un velo óptico de lectura, corre en loop silencioso sólo mientras la escena está visible y se detiene en el primer cuadro bajo movimiento reducido. SHA-256: `9a46040f19c0c4840e688629bcfbe5dfc8980daef203a45686057d825620dcbe`.
+- `assets/cases/kinetic-machine-background.mp4` — recurso histórico suministrado para el capítulo 05. Desde V2.72 se conserva únicamente como fuente reversible: ya no se carga en el DOM ni se distribuye en la publicación activa.
 - `assets/cases/joe-and-the-juice-logo.png` y `assets/cases/colegio-nuevo-kankuun-logo.png` — originales suministrados directamente por Wizard para los casos Grupo Dinar y Colegio Nuevo Kankuun; se muestran a color porque su identidad depende de fondo, forma y paleta propios.
 - `assets/cases/xpress-brands-tight.png` — derivado web del logo aprobado de Xpress Brands. Sólo elimina el aire transparente del lienzo original; no modifica proporción, trazo, color ni composición del logo.
 - `assets/cases/ps-promocionales-official.png` — derivado web del máster oficial suministrado de PS Promocionales. Sólo recorta el lienzo transparente y reduce la resolución a `1600 × 483`; conserva símbolo, wordmark, firma, proporción y color. SHA-256: `b09abc559d368d8420dc3c7abe0bad762e8e39248ea4d941894969cfcc5ecacf`.

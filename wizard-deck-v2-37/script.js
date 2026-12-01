@@ -1678,7 +1678,7 @@
 
     map.innerHTML = territories.map((item, index) => {
       const metrics = publicMetrics(item);
-      const familyLabel = item.category === 'growth' ? 'CRECIMIENTO' : 'CAPACIDAD';
+      const familyLabel = item.stageLabel || item.id.toUpperCase();
       return `
         <article
           class="value-territory value-territory--${escapeHtml(item.id)}"

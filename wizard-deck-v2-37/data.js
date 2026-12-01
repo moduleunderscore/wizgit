@@ -29,14 +29,15 @@ window.WIZARD_DATA = Object.freeze({
     {
       id: "acquisition",
       category: "growth",
+      stageLabel: "ADQUISICIÓN",
       title: "CONSIGUE MÁS CLIENTES.",
       description: "Encuentra a quienes pueden comprarte y abre nuevas conversaciones comerciales.",
       color: "#39ff14",
       highlights: [
-        "Inteligencia de mercado y prospección B2B.",
-        "Captación inteligente de prospectos.",
-        "Campañas comerciales automatizadas.",
-        "Nuevas oportunidades de negocio.",
+        "Más prospectos listos para seguimiento.",
+        "Menos trabajo para producir campañas.",
+        "Captación conectada al proceso comercial.",
+        "Nuevos mercados priorizados con datos.",
       ],
       metrics: [
         {
@@ -70,14 +71,15 @@ window.WIZARD_DATA = Object.freeze({
     {
       id: "conversion",
       category: "growth",
+      stageLabel: "CONVERSIÓN",
       title: "CONVIERTE MÁS INTERÉS EN NEGOCIO.",
       description: "Reduce la distancia entre un cliente interesado y una decisión de compra.",
       color: "#38c6f4",
       highlights: [
-        "Atención inteligente 24/7.",
-        "Calificación de prospectos.",
-        "Agendas, citas y cotizaciones automatizadas.",
-        "Experiencias digitales orientadas a conversión.",
+        "Respuestas inmediatas, incluso fuera de horario.",
+        "Prospectos calificados antes de llegar al equipo.",
+        "Citas y cotizaciones sin coordinación manual.",
+        "Experiencias digitales que guían a la acción.",
       ],
       metrics: [],
       brands: [
@@ -98,14 +100,15 @@ window.WIZARD_DATA = Object.freeze({
     {
       id: "operation",
       category: "enablement",
+      stageLabel: "OPERACIÓN",
       title: "RECUPERA TIEMPO. GANA CONTROL.",
       description: "Automatiza lo repetitivo y libera a tu equipo para hacer lo que realmente genera valor.",
       color: "#7aa7ff",
       highlights: [
-        "Procesos y tareas automatizados.",
-        "Información y operación centralizadas.",
-        "CRM y plataformas inteligentes a la medida.",
-        "Visibilidad y control del negocio.",
+        "Menos captura y coordinación manual.",
+        "Tareas, responsables y avances en un solo lugar.",
+        "Alertas antes de que un retraso crezca.",
+        "Decisiones con visibilidad real de la operación.",
       ],
       metrics: [],
       brands: [
@@ -124,14 +127,15 @@ window.WIZARD_DATA = Object.freeze({
     {
       id: "retention",
       category: "growth",
+      stageLabel: "FIDELIZACIÓN",
       title: "MANTÉN VIVA CADA RELACIÓN.",
       description: "Da seguimiento con contexto y convierte una buena experiencia en nuevas oportunidades de negocio.",
       color: "#8c78ff",
       highlights: [
-        "Seguimiento automático de oportunidades.",
-        "Recordatorios comerciales inteligentes.",
-        "Atención postventa personalizada.",
-        "Reactivación y fidelización.",
+        "Seguimiento activo después de cada compra.",
+        "Atención con el contexto completo del cliente.",
+        "Recordatorios y reactivación sin depender de memoria.",
+        "Más oportunidades con clientes existentes.",
       ],
       metrics: [],
       brands: [
@@ -148,14 +152,15 @@ window.WIZARD_DATA = Object.freeze({
     {
       id: "creativity",
       category: "enablement",
+      stageLabel: "CREATIVIDAD",
       title: "PRODUCE MÁS. MULTIPLICA TUS POSIBILIDADES.",
       description: "Amplifica la capacidad creativa de tu negocio sin multiplicar su estructura de producción.",
       color: "#ff62d4",
       highlights: [
-        "Contenido con inteligencia artificial.",
-        "Fotografía y ambientación de producto.",
-        "Campañas y materiales comerciales.",
-        "Producción audiovisual y multimedia.",
+        "Más formatos sin ampliar el equipo de producción.",
+        "Campañas y catálogos listos en menos tiempo.",
+        "Consistencia visual entre piezas y canales.",
+        "Nuevas escenas a partir del material disponible.",
       ],
       metrics: [
         {

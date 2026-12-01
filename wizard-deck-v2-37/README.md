@@ -5,6 +5,7 @@ Presentación web estática para acompañar una conversación comercial por vide
 ## Versiones
 
 - **V1**: publicación pública 32, identificada como `copy-prune-01`.
+- **V2.89**: el cintillo de marcas elimina contador e instrucción redundantes. Conserva únicamente “CLIENTES / EXPERIENCIA APLICADA” y centra título y logos en un solo eje responsive.
 - **V2.88**: la pestaña Todos identifica sus cinco cards como Adquisición, Conversión, Operación, Fidelización y Creatividad. Sus highlights hablan desde beneficios comerciales concretos y capacidad instalada, sin publicar porcentajes pendientes de evidencia.
 - **V2.87**: WITH(IN) usa el logotipo blanco transparente suministrado por dirección en el cintillo, recap y expedientes. El activo anterior permanece local como respaldo y no se alteran relaciones, filtros o evidencia.
 - **V2.86**: el rail único de clientes gana altura óptica y cajas de logo reales; las once marcas se contienen por completo en desktop, pantalla corta y mobile. En pantallas horizontales bajas, los rótulos periféricos se ocultan para proteger la escala de las marcas sin tocar filtros, casos o videos.

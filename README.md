@@ -4,7 +4,7 @@ Entregables web públicos de Wizard AI.
 
 ## Contenido
 
-- [`wizard-deck-v2-37/`](wizard-deck-v2-37/) — credenciales interactivas Wizard, versión `v2-88`: la pestaña Todos identifica Adquisición, Conversión, Operación, Fidelización y Creatividad, y presenta veinte beneficios comerciales sin publicar métricas pendientes.
+- [`wizard-deck-v2-37/`](wizard-deck-v2-37/) — credenciales interactivas Wizard, versión `v2-89`: el cintillo de clientes conserva una sola etiqueta centrada y once logos completos; filtros, expedientes y beneficios permanecen intactos.
 
-Sitio publicado: <https://wizard-credenciales-emilio.robust-hare-3246.chatgpt.site/?v=v2-88-final-128#cover>
+Sitio publicado: <https://wizard-credenciales-emilio.robust-hare-3246.chatgpt.site/?v=v2-89-final-129#cover>
 

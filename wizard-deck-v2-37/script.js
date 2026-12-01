@@ -1734,12 +1734,8 @@
       ? $('[data-territory-achievement-grid]', root || document)
       : $('[data-achievement-grid]', root || document);
     const territoryMap = territoryHub ? $('[data-value-territory-map]', root || document) : null;
-    const count = territoryHub
-      ? $('[data-territory-achievement-count]', root || document)
-      : $('[data-achievement-count]', root || document);
-    const modeLabel = territoryHub
-      ? $('[data-territory-mode-label]', root || document)
-      : $('[data-achievement-mode-label]', root || document);
+    const count = territoryHub ? null : $('[data-achievement-count]', root || document);
+    const modeLabel = territoryHub ? null : $('[data-achievement-mode-label]', root || document);
     const filters = DATA.caseAchievementFilters || [];
     const allowedStates = new Set(DATA.caseExperience?.publicValidationStates || ['verified']);
     const achievements = (DATA.caseAchievements || [])
@@ -1889,8 +1885,6 @@
         grid.hidden = true;
         territoryMap.hidden = false;
         territoryMap.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-        if (count) count.textContent = '05 TERRITORIOS · RECAP DE VALOR';
-        if (modeLabel) modeLabel.textContent = 'FILTRA PARA VER CASOS Y VIDEOS';
         return;
       }
 
